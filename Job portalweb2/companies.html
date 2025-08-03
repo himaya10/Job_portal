@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkillMatch - Top Companies</title>
+  <link rel="stylesheet" href="companies.css">
+ 
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="#" class="logo">SkillMatch</a>
+      <ul id="navMenu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="jobs.html">Jobs</a></li>
+        <li><a href="categories.html">Categories</a></li>
+        <li><a href="companies.html" class="active">Companies</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="paymentcalender.html">Payment & Calendar</a></li>
+        <div class="nav-buttons">
+          <a href="login.html" class="login-btn">Login</a>
+          <a href="signup.html" class="signup-btn">SignUp</a>
+        </div>
+      </ul>
+      <div class="hamburger" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </nav>
+  </header>
+
+  <section class="page-header">
+    <h1>Top Hiring Companies</h1>
+    <p>Discover career opportunities with Sri Lanka's leading employers</p>
+  </section>
+
+  <section class="companies-container">
+    <div class="company-filter">
+      <div class="filter-group">
+        <label for="industryFilter">Industry</label>
+        <select id="industryFilter" onchange="filterCompanies()">
+          <option value="">All Industries</option>
+          <option value="technology">Technology</option>
+          <option value="banking">Banking & Finance</option>
+          <option value="telecom">Telecommunications</option>
+          <option value="retail">Retail</option>
+          <option value="healthcare">Healthcare</option>
+          <option value="manufacturing">Manufacturing</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="sizeFilter">Company Size</label>
+        <select id="sizeFilter" onchange="filterCompanies()">
+          <option value="">All Sizes</option>
+          <option value="small">1-50 employees</option>
+          <option value="medium">51-500 employees</option>
+          <option value="large">500+ employees</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <input type="text" id="companySearch" placeholder="Search companies..." onkeyup="searchCompanies()">
+      </div>
+    </div>
+
+    <div class="companies-grid" id="companiesGrid">
+      <div class="company-card" data-industry="retail" data-size="large">
+        <div class="company-header">
+          <div class="company-logo">
+            <div class="company-icon" style="background: linear-gradient(45deg, #e74c3c, #c0392b);">
+              <span class="icon-symbol">👔</span>
+            </div>
+          </div>
+          <div class="company-info">
+            <h3>ODELL</h3>
+            <p class="company-industry">Retail / Fashion</p>
+            <div class="company-rating">
+              <span class="stars">★★★★☆</span>
+              <span class="rating-text">4.2 (156 reviews)</span>
+            </div>
+          </div>
+          <button class="follow-btn" onclick="toggleFollow(this)">Follow</button>
+        </div>
+        <div class="company-details">
+          <div class="detail-item">
+            <span class="label">Size:</span>
+            <span class="value">1000+ employees</span>
+          </div>
+          <div class="detail-item">
+            <span class="label">Founded:</span>
+            <span class="value">1985</span>
+          </div>
+          <div class="detail-item">
+            <span class="label">Location:</span>
+            <span class="value">Colombo, Sri Lanka</span>
+          </div>
+        </div>
+        <div class="company-description">
+          <p>Leading fashion retailer in Sri Lanka with multiple brands and locations across the country. Known for quality clothing and excellent customer service.</p>
+        </div>
+        <div class="company-stats">
+          <div class="stat">
+            <strong>12</strong>
+            <span>Open Jobs</span>
+          </div>
+          <div class="stat">
+            <strong>95%</strong>
+            <span>Response Rate</span>
+          </div>
+          <div class="stat">
+            <strong>85%</strong>
+            <span>Employee Satisfaction</span>
+          </div>
+        </div>
+        <div class="company-actions">
+          <button class="view-jobs-btn" onclick="viewCompanyJobs('ODELL')">View Jobs</button>
+          <button class="company-profile-btn" onclick="viewCompanyProfile('ODELL')">Company Profile</button>
+        </div>
+      </div>
+
+      <div class="company-card" data-industry="banking" data-size="large">
+        <div class="company-header">
+          <div class="company-logo">
+            <div class="company-icon" style="background: linear-gradient(45deg, #2E8B57, #228B22);">
+              <span class="icon-symbol">🏦</span>
+            </div>
+          </div>
+          <div class="company-info">
+            <h3>Pan Asia Banking Corporation PLC</h3>
+            <p class="company-industry">Banking & Finance</p>
+            <div class="company-rating">
+              <span class="stars">★★★★★</span>
+              <span class="rating-text">4.5 (203 reviews)</span>
+            </div>
+          </div>
+          <button class="follow-btn" onclick="toggleFollow(this)">Follow</button>
+        </div>
+        <div class="company-details">
+          <div class="detail-item">
+            <span class="label">Size:</span>
+            <span class="value">2000+ employees</span>
+          </div>
+          <div class="detail-item">
+            <span class="label">Founded:</span>
+            <span class="value">1995</span>
+          </div>
+          <div class="detail-item">
+            <span class="label">Location:</span>
+            <span class="value">Colombo, Sri Lanka</span>
+          </div>
+        </div>
+        <div class="company-description">
+          <p>One of Sri Lanka's fastest-growing commercial banks, offering comprehensive banking and financial services with a focus on innovation and customer excellence.</p>
+        </div>
+        <div class="company-stats">
+          <div class="stat">
+            <strong>8</strong>
+            <span>Open Jobs</span>
+          </div>
+          <div class="stat">
+            <strong>98%</strong>
+            <span>Response Rate</span>
+          </div>
+          <div class="stat">
+            <strong>92%</strong>
+            <span>Employee Satisfaction</span>
+          </div>
+        </div>
+        <div class="company-actions">
+          <button class="view-jobs-btn" onclick="viewCompanyJobs('Pan Asia Banking')">View Jobs</button>
+          <button class="company-profile-btn" onclick="viewCompanyProfile('Pan Asia Banking')">Company Profile</button>
+        </div>
+      </div>
+
+      <div class="company-card" data-industry="telecom" data-size="large">
+        <div class="company-header">
+          <div class="company-logo">
+            <div class="company-icon" style="background: linear-gradient(45deg, #dc143c, #b71c1c);">
+              <span class="icon-symbol">📡</span>
+            </div>
+          </div>
+          <div class="company-info">
+            <h3>Dialog Axiata PLC</h3>
+            <p class="company-industry">Telecommunications</p>
+            <div class="company-rating">
+              <span class="stars">★★★★☆</span>
+              <span class="rating-text">4.1 (324 reviews)</span>
+            </div>
+          </div>
+          <button class="follow-btn" onclick="toggleFollow(this)">Follow</button>
+        </div>
+        <div class="company-details">
+          <div class="detail-item">
+            <span class="label">Size:</span>
+            <span class="value">3000+ employees</span>
+          </div>
+          <div class="detail-item">
+            <span class="label">Founded:</span>
+            <span class="value">1995</span>
+          </div>
+          <div class="detail-item">
+            <span class="label">Location:</span>
+            <span class="value">Colombo, Sri Lanka</span>
+          </div>
+        </div>
+        <div class="company-description">
+          <p>Sri Lanka's premier connectivity provider, offering mobile, fixed, and digital services. Leading the way in 4G/5G technology and digital transformation.</p>
+        </div>
+        <div class="company-stats">
+          <div class="stat">
+            <strong>15</strong>
+            <span>Open Jobs</span>
+          </div>
+          <div class="stat">
+            <strong>94%</strong>
+            <span>Response Rate</span>
+          </div>
+          <div class="stat">
+            <strong>88%</strong>
+            <span>Employee Satisfaction</span>
+          </div>
+        </div>
+        <div class="company-actions">
+          <button class="view-jobs-btn" onclick="viewCompanyJobs('Dialog')">View Jobs</button>
+          <button class="company-profile-btn" onclick="viewCompanyProfile('Dialog')">Company Profile</button>
+        </div>
+      </div>
+
+      <div class="company-card" data-industry="retail" data-size="large">
+        <div class="company-header">
+          <div class="company-logo">
+            <div class="company-icon" style="background: linear-gradient(45deg, #FF6B35, #e55a2b);">
+              <span class="icon-symbol">🏪</span>
+            </div>
+          </div>
+          <div class="company-info">
+            <h3>Singer (Sri Lanka) PLC</h3>
+            <p class="company-industry">Retail / Electronics</p>
+            <div class="company-rating">
+              <span class="stars">★★★★☆</span>
+              <span class="rating-text">4.0 (189 reviews)</span>
+            </div>
+          </div>
+          <button class="follow-btn" onclick="toggleFollow(this)">Follow</button>
+        </div>
+        <div class="company-details">
+          <div class="detail-item">
+            <span class="label">Size:</span>
+            <span class="value">5000+ employees</span>
+          </div>
+          <div class="detail-item">
+            <span class="label">Founded:</span>
+            <span class="value">1877</span>
+          </div>
+          <div class="detail-item">
+            <span class="label">Location:</span>
+            <span class="value">Colombo, Sri Lanka</span>
+          </div>
+        </div>
+        <div class="company-description">
+          <p>Sri Lanka's largest retailer of consumer durables, offering a wide range of electronics, home appliances, and furniture with island-wide presence.</p>
+        </div>
+        <div class="company-stats">
+          <div class="stat">
+            <strong>22</strong>
+            <span>Open Jobs</span>
+          </div>
+          <div class="stat">
+            <strong>91%</strong>
+            <span>Response Rate</span>
+          </div>
+          <div class="stat">
+            <strong>86%</strong>
+            <span>Employee Satisfaction</span>
+          </div>
+        </div>
+        <div class="company-actions">
+          <button class="view-jobs-btn" onclick="viewCompanyJobs('Singer')">View Jobs</button>
+          <button class="company-profile-btn" onclick="viewCompanyProfile('Singer')">Company Profile</button>
+        </div>
+      </div>
+
+      <div class="company-card" data-industry="banking" data-size="large">
+        <div class="company-header">
+          <div class="company-logo">
+            <div class="company-icon" style="background: linear-gradient(45deg, #1e4d72, #1a3a54);">
+              <span class="icon-symbol">💳</span>
+            </div>
+          </div>
+          <div class="company-info">
+            <h3>Hatton National Bank PLC</h3>
+            <p class="company-industry">Banking & Finance</p>
+            <div class="company-rating">
+              <span class="stars">★★★★☆</span>
+              <span class="rating-text">4.3 (267 reviews)</span>
+            </div>
+          </div>
+          <button class="follow-btn" onclick="toggleFollow(this)">Follow</button>
+        </div>
+        <div class="company-details">
+          <div class="detail-item">
+            <span class="label">Size:</span>
+            <span class="value">4000+ employees</span>
+          </div>
+          <div class="detail-item">
+            <span class="label">Founded:</span>
+            <span class="value">1970</span>
+          </div>
+          <div class="detail-item">
+            <span class="label">Location:</span>
+            <span class="value">Colombo, Sri Lanka</span>
+          </div>
+        </div>
+        <div class="company-description">
+          <p>One of Sri Lanka's leading private commercial banks, providing comprehensive banking solutions with a strong focus on customer service and innovation.</p>
+        </div>
+        <div class="company-stats">
+          <div class="stat">
+            <strong>18</strong>
+            <span>Open Jobs</span>
+          </div>
+          <div class="stat">
+            <strong>96%</strong>
+            <span>Response Rate</span>
+          </div>
+          <div class="stat">
+            <strong>90%</strong>
+            <span>Employee Satisfaction</span>
+          </div>
+        </div>
+        <div class="company-actions">
+          <button class="view-jobs-btn" onclick="viewCompanyJobs('HNB')">View Jobs</button>
+          <button class="company-profile-btn" onclick="viewCompanyProfile('HNB')">Company Profile</button>
+        </div>
+      </div>
+
+      <div class="company-card" data-industry="technology" data-size="medium">
+        <div class="company-header">
+          <div class="company-logo">
+            <div class="company-icon" style="background: linear-gradient(45deg, #4A90E2, #357abd);">
+              <span class="icon-symbol">💻</span>
+            </div>
+          </div>
+          <div class="company-info">
+            <h3>Tech Solutions Lanka</h3>
+            <p class="company-industry">Technology / Software</p>
+            <div class="company-rating">
+              <span class="stars">★★★★★</span>
+              <span class="rating-text">4.6 (98 reviews)</span>
+            </div>
+          </div>
+          <button class="follow-btn" onclick="toggleFollow(this)">Follow</button>
+        </div>
+        <div class="company-details">
+          <div class="detail-item">
+            <span class="label">Size:</span>
+            <span class="value">200+ employees</span>
+          </div>
+          <div class="detail-item">
+            <span class="label">Founded:</span>
+            <span class="value">2010</span>
+          </div>
+          <div class="detail-item">
+            <span class="label">Location:</span>
+            <span class="value">Colombo, Sri Lanka</span>
+          </div>
+        </div>
+        <div class="company-description">
+          <p>Innovative software development company specializing in web applications, mobile apps, and enterprise solutions for local and international clients.</p>
+        </div>
+        <div class="company-stats">
+          <div class="stat">
+            <strong>9</strong>
+            <span>Open Jobs</span>
+          </div>
+          <div class="stat">
+            <strong>99%</strong>
+            <span>Response Rate</span>
+          </div>
+          <div class="stat">
+            <strong>95%</strong>
+            <span>Employee Satisfaction</span>
+          </div>
+        </div>
+        <div class="company-actions">
+          <button class="view-jobs-btn" onclick="viewCompanyJobs('Tech Solutions')">View Jobs</button>
+          <button class="company-profile-btn" onclick="viewCompanyProfile('Tech Solutions')">Company Profile</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Company Profile Modal -->
+  <div id="companyModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeCompanyModal()">&times;</span>
+      <div id="companyProfileContent">
+        <!-- Company profile details will be loaded here -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleMenu() {
+      const navMenu = document.getElementById('navMenu');
+      navMenu.classList.toggle('active');
+    }
+
+    function filterCompanies() {
+      const industryFilter = document.getElementById('industryFilter').value;
+      const sizeFilter = document.getElementById('sizeFilter').value;
+      const companyCards = document.querySelectorAll('.company-card');
+      
+      let visibleCount = 0;
+      
+      companyCards.forEach(card => {
+        const cardIndustry = card.getAttribute('data-industry');
+        const cardSize = card.getAttribute('data-size');
+        
+        const matchIndustry = !industryFilter || cardIndustry === industryFilter;
+        const matchSize = !sizeFilter || cardSize === sizeFilter;
+        
+        if (matchIndustry && matchSize) {
+          card.style.display = 'block';
+          visibleCount++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+      
+      showNotification(`Showing ${visibleCount} companies`);
+    }
+
+    function searchCompanies() {
+      const searchTerm = document.getElementById('companySearch').value.toLowerCase();
+      const companyCards = document.querySelectorAll('.company-card');
+      
+      let visibleCount = 0;
+      
+      companyCards.forEach(card => {
+        const companyName = card.querySelector('h3').textContent.toLowerCase();
+        const industry = card.querySelector('.company-industry').textContent.toLowerCase();
+        const description = card.querySelector('.company-description p').textContent.toLowerCase();
+        
+        if (companyName.includes(searchTerm) || industry.includes(searchTerm) || description.includes(searchTerm)) {
+          card.style.display = 'block';
+          visibleCount++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+      
+      if (searchTerm) {
+        showNotification(`Found ${visibleCount} companies matching "${searchTerm}"`);
+      }
+    }
+
+    function toggleFollow(button) {
+      if (button.textContent === 'Follow') {
+        button.textContent = 'Following';
+        button.style.background = '#28a745';
+        showNotification('Company followed!', 'success');
+      } else {
+        button.textContent = 'Follow';
+        button.style.background = '';
+        showNotification('Company unfollowed');
+      }
+    }
+
+    function viewCompanyJobs(companyName) {
+      window.location.href = `jobs.html?company=${encodeURIComponent(companyName)}`;
+    }
+
+    function viewCompanyProfile(companyName) {
+      const modal = document.getElementById('companyModal');
+      const content = document.getElementById('companyProfileContent');
+      
+      // Sample company profile data
+      const companyProfiles = {
+        'ODELL': {
+          name: 'ODELL',
+          industry: 'Retail / Fashion',
+          founded: '1985',
+          size: '1000+ employees',
+          headquarters: 'Colombo, Sri Lanka',
+          website: 'www.odell.lk',
+          description: 'ODELL is Sri Lanka\'s leading fashion retailer, offering contemporary clothing for men, women, and children. With over 35 years of experience, we have established ourselves as a trusted brand in the Sri Lankan fashion industry.',
+          mission: 'To provide stylish, quality clothing that enhances the confidence and lifestyle of our customers.',
+          values: ['Quality', 'Innovation', 'Customer Focus', 'Integrity'],
+          benefits: ['Health Insurance', 'Performance Bonuses', 'Career Development', 'Employee Discounts', 'Flexible Hours'],
+          culture: 'A dynamic and inclusive workplace that values creativity, teamwork, and personal growth.'
+        },
+        'Pan Asia Banking': {
+          name: 'Pan Asia Banking Corporation PLC',
+          industry: 'Banking & Finance',
+          founded: '1995',
+          size: '2000+ employees',
+          headquarters: 'Colombo, Sri Lanka',
+          website: 'www.pabcbank.com',
+          description: 'Pan Asia Banking Corporation is one of Sri Lanka\'s fastest-growing commercial banks, committed to providing innovative banking solutions and exceptional customer service.',
+          mission: 'To be the most trusted banking partner by delivering innovative financial solutions that empower our customers to achieve their dreams.',
+          values: ['Integrity', 'Innovation', 'Excellence', 'Customer Centricity', 'Teamwork'],
+          benefits: ['Comprehensive Health Coverage', 'Performance Bonuses', 'Professional Development', 'Retirement Plans', 'Work-Life Balance'],
+          culture: 'A progressive and collaborative environment that encourages innovation, continuous learning, and professional growth.'
+        },
+        'Dialog': {
+          name: 'Dialog Axiata PLC',
+          industry: 'Telecommunications',
+          founded: '1995',
+          size: '3000+ employees',
+          headquarters: 'Colombo, Sri Lanka',
+          website: 'www.dialog.lk',
+          description: 'Dialog Axiata is Sri Lanka\'s largest telecommunications service provider, leading the digital transformation with cutting-edge technology and innovative services.',
+          mission: 'To connect Sri Lanka and enable digital transformation through world-class telecommunications and digital services.',
+          values: ['Innovation', 'Customer Excellence', 'Integrity', 'Teamwork', 'Excellence'],
+          benefits: ['Health & Wellness Programs', 'Performance Incentives', 'Learning & Development', 'Flexible Working', 'Employee Recognition'],
+          culture: 'A dynamic, technology-driven workplace that values innovation, diversity, and continuous improvement.'
+        },
+        'Singer': {
+          name: 'Singer (Sri Lanka) PLC',
+          industry: 'Retail / Electronics',
+          founded: '1877',
+          size: '5000+ employees',
+          headquarters: 'Colombo, Sri Lanka',
+          website: 'www.singer.lk',
+          description: 'Singer Sri Lanka is the country\'s largest retailer of consumer durables, with a rich heritage spanning over 140 years of serving Sri Lankan families.',
+          mission: 'To enhance the quality of life of Sri Lankan families by providing quality products and exceptional service.',
+          values: ['Customer First', 'Quality', 'Innovation', 'Integrity', 'Excellence'],
+          benefits: ['Medical Coverage', 'Performance Bonuses', 'Career Development', 'Employee Discounts', 'Training Programs'],
+          culture: 'A customer-focused, family-oriented workplace that values tradition, innovation, and employee development.'
+        },
+        'HNB': {
+          name: 'Hatton National Bank PLC',
+          industry: 'Banking & Finance',
+          founded: '1970',
+          size: '4000+ employees',
+          headquarters: 'Colombo, Sri Lanka',
+          website: 'www.hnb.net',
+          description: 'Hatton National Bank is one of Sri Lanka\'s leading private commercial banks, recognized for its commitment to excellence and innovation in banking.',
+          mission: 'To be the most admired and progressive bank in Sri Lanka by delivering superior value to all stakeholders.',
+          values: ['Integrity', 'Excellence', 'Innovation', 'Customer Focus', 'Teamwork'],
+          benefits: ['Comprehensive Insurance', 'Performance Incentives', 'Professional Development', 'Pension Schemes', 'Work-Life Balance'],
+          culture: 'A professional, performance-driven environment that promotes excellence, innovation, and ethical business practices.'
+        },
+        'Tech Solutions': {
+          name: 'Tech Solutions Lanka',
+          industry: 'Technology / Software',
+          founded: '2010',
+          size: '200+ employees',
+          headquarters: 'Colombo, Sri Lanka',
+          website: 'www.techsolutions.lk',
+          description: 'Tech Solutions Lanka is an innovative software development company specializing in cutting-edge web applications, mobile solutions, and enterprise software.',
+          mission: 'To empower businesses through innovative technology solutions that drive growth and efficiency.',
+          values: ['Innovation', 'Quality', 'Collaboration', 'Continuous Learning', 'Client Success'],
+          benefits: ['Health Insurance', 'Flexible Hours', 'Remote Work Options', 'Learning Budget', 'Performance Bonuses'],
+          culture: 'A creative, collaborative environment that encourages innovation, continuous learning, and work-life balance.'
+        }
+      };
+      
+      const profile = companyProfiles[companyName] || companyProfiles['ODELL'];
+      
+      content.innerHTML = `
+        <div class="company-profile">
+          <div class="profile-header">
+            <h2>${profile.name}</h2>
+            <p class="profile-industry">${profile.industry}</p>
+            <a href="https://${profile.website}" class="company-website" target="_blank">${profile.website}</a>
+          </div>
+          
+          <div class="profile-section">
+            <h3>Company Overview</h3>
+            <p>${profile.description}</p>
+          </div>
+          
+          <div class="profile-section">
+            <h3>Company Details</h3>
+            <div class="details-grid">
+              <div><strong>Founded:</strong> ${profile.founded}</div>
+              <div><strong>Size:</strong> ${profile.size}</div>
+              <div><strong>Headquarters:</strong> ${profile.headquarters}</div>
+            </div>
+          </div>
+          
+          <div class="profile-section">
+            <h3>Mission</h3>
+            <p>${profile.mission}</p>
+          </div>
+          
+          <div class="profile-section">
+            <h3>Company Values</h3>
+            <ul class="values-list">
+              ${profile.values.map(value => `<li>${value}</li>`).join('')}
+            </ul>
+          </div>
+          
+          <div class="profile-section">
+            <h3>Employee Benefits</h3>
+            <ul class="benefits-list">
+              ${profile.benefits.map(benefit => `<li>${benefit}</li>`).join('')}
+            </ul>
+          </div>
+          
+          <div class="profile-section">
+            <h3>Company Culture</h3>
+            <p>${profile.culture}</p>
+          </div>
+          
+          <div class="profile-actions">
+            <button class="view-jobs-btn" onclick="viewCompanyJobs('${profile.name}')">View Open Positions</button>
+            <button class="follow-company-btn" onclick="followCompany('${profile.name}')">Follow Company</button>
+          </div>
+        </div>
+      `;
+      
+      modal.style.display = 'block';
+    }
+
+    function closeCompanyModal() {
+      document.getElementById('companyModal').style.display = 'none';
+    }
+
+    function followCompany(companyName) {
+      showNotification(`Now following ${companyName}!`, 'success');
+      closeCompanyModal();
+    }
+
+    function showNotification(message, type = 'info') {
+      const notification = document.createElement('div');
+      notification.className = `notification ${type}`;
+      notification.style.cssText = `
+        position: fixed;
+        top: 100px;
+        right: 20px;
+        background: ${type === 'success' ? '#28a745' : type === 'error' ? '#dc3545' : '#667eea'};
+        color: white;
+        padding: 15px 25px;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        z-index: 10000;
+        animation: slideIn 0.3s ease-out;
+        max-width: 300px;
+        font-weight: 500;
+      `;
+      notification.textContent = message;
+      
+      document.body.appendChild(notification);
+      
+      setTimeout(() => {
+        notification.style.animation = 'slideOut 0.3s ease-in';
+        setTimeout(() => notification.remove(), 300);
+      }, 3000);
+    }
+
+    // Close modal when clicking outside
+    window.onclick = function(event) {
+      const modal = document.getElementById('companyModal');
+      if (event.target === modal) {
+        closeCompanyModal();
+      }
+    }
+
+    // Check login status
+    function checkLoginStatus() {
+      const isLoggedIn = false; // Using memory instead of sessionStorage
+      const loginBtn = document.querySelector('.login-btn');
+      const signupBtn = document.querySelector('.signup-btn');
+      
+      if (isLoggedIn) {
+        loginBtn.textContent = 'Dashboard';
+        loginBtn.href = '#dashboard';
+        signupBtn.style.display = 'none';
+      }
+    }
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', function() {
+      checkLoginStatus();
+    });
+  </script>
+</body>
+</html>

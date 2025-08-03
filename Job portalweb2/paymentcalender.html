@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkillMatch - Payment & Calendar</title>
+  <link rel="stylesheet" href="payment.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo">SkillMatch</div>
+      <ul id="navMenu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="jobs.html">Jobs</a></li>
+        <li><a href="categories.html">Categories</a></li>
+        <li><a href="companies.html">Companies</a></li>
+         <li><a href="about.html" class="active">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+         <li><a href="paymentcalender.html">payment & calender</a></li>
+        <li><a href="login.html" class="login-btn">Login</a></li>
+        <li><a href="signup.html" class="signup-btn">Sign Up</a></li>
+        
+        
+      </ul>
+      <div class="hamburger" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </nav>
+  </header>
+
+  <section class="page-header">
+    <h1>Premium Services</h1>
+    <p>Upgrade your job search experience with our premium features</p>
+  </section>
+
+  <section class="premium-container">
+    <!-- Service Selection Tabs -->
+    <div class="service-tabs">
+      <button class="service-tab active" onclick="showService('payment')">Payment Plans</button>
+      <button class="service-tab" onclick="showService('calendar')">Interview Calendar</button>
+      <button class="service-tab" onclick="showService('subscription')">Subscription Management</button>
+    </div>
+
+    <!-- Payment Plans Section -->
+    <div id="payment" class="service-content active">
+      <div class="plans-grid">
+        <div class="plan-card basic">
+          <div class="plan-header">
+            <h3>Basic</h3>
+            <div class="plan-price">
+              <span class="currency">Rs.</span>
+              <span class="amount">0</span>
+              <span class="period">/month</span>
+            </div>
+            <p class="plan-description">Perfect for casual job seekers</p>
+          </div>
+          <div class="plan-features">
+            <div class="feature">✓ Browse all jobs</div>
+            <div class="feature">✓ Apply to 5 jobs per month</div>
+            <div class="feature">✓ Basic profile</div>
+            <div class="feature">✓ Email notifications</div>
+            <div class="feature disabled">✗ Priority support</div>
+            <div class="feature disabled">✗ Resume review</div>
+            <div class="feature disabled">✗ Interview scheduling</div>
+          </div>
+          <button class="plan-btn current" disabled>Current Plan</button>
+        </div>
+
+        <div class="plan-card premium popular">
+          <div class="popular-badge">Most Popular</div>
+          <div class="plan-header">
+            <h3>Premium</h3>
+            <div class="plan-price">
+              <span class="currency">Rs.</span>
+              <span class="amount">2,500</span>
+              <span class="period">/month</span>
+            </div>
+            <p class="plan-description">Best for active job seekers</p>
+          </div>
+          <div class="plan-features">
+            <div class="feature">✓ Everything in Basic</div>
+            <div class="feature">✓ Unlimited job applications</div>
+            <div class="feature">✓ Enhanced profile visibility</div>
+            <div class="feature">✓ Resume builder & review</div>
+            <div class="feature">✓ Priority customer support</div>
+            <div class="feature">✓ Interview scheduling tool</div>
+            <div class="feature">✓ Salary insights</div>
+          </div>
+          <button class="plan-btn" onclick="selectPlan('premium')">Choose Premium</button>
+        </div>
+
+        <div class="plan-card enterprise">
+          <div class="plan-header">
+            <h3>Enterprise</h3>
+            <div class="plan-price">
+              <span class="currency">Rs.</span>
+              <span class="amount">5,000</span>
+              <span class="period">/month</span>
+            </div>
+            <p class="plan-description">For employers and recruiters</p>
+          </div>
+          <div class="plan-features">
+            <div class="feature">✓ Everything in Premium</div>
+            <div class="feature">✓ Post unlimited jobs</div>
+            <div class="feature">✓ Access to candidate database</div>
+            <div class="feature">✓ Advanced search filters</div>
+            <div class="feature">✓ Bulk messaging tools</div>
+            <div class="feature">✓ Analytics dashboard</div>
+            <div class="feature">✓ Dedicated account manager</div>
+          </div>
+          <button class="plan-btn" onclick="selectPlan('enterprise')">Choose Enterprise</button>
+        </div>
+      </div>
+
+      <!-- Payment Form -->
+      <div id="paymentForm" class="payment-form" style="display: none;">
+        <div class="payment-card">
+          <h3>Complete Your Payment</h3>
+          <div class="selected-plan-info">
+            <div class="plan-summary">
+              <h4 id="selectedPlanName">Premium Plan</h4>
+              <p id="selectedPlanPrice">Rs. 2,500/month</p>
+            </div>
+          </div>
+
+          <div class="payment-methods">
+            <h4>Payment Method</h4>
+            <div class="payment-options">
+              <label class="payment-option">
+                <input type="radio" name="paymentMethod" value="card" checked>
+                <div class="option-content">
+                  <div class="option-icon">💳</div>
+                  <span>Credit/Debit Card</span>
+                </div>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="paymentMethod" value="bank">
+                <div class="option-content">
+                  <div class="option-icon">🏦</div>
+                  <span>Bank Transfer</span>
+                </div>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="paymentMethod" value="mobile">
+                <div class="option-content">
+                  <div class="option-icon">📱</div>
+                  <span>Mobile Payment</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Card Payment Form -->
+          <div id="cardPayment" class="payment-details">
+            <form id="cardForm">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="cardNumber">Card Number</label>
+                  <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" required>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="expiryDate">Expiry Date</label>
+                  <input type="text" id="expiryDate" placeholder="MM/YY" maxlength="5" required>
+                </div>
+                <div class="form-group">
+                  <label for="cvv">CVV</label>
+                  <input type="text" id="cvv" placeholder="123" maxlength="4" required>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="cardName">Cardholder Name</label>
+                  <input type="text" id="cardName" placeholder="John Doe" required>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <!-- Bank Transfer Details -->
+          <div id="bankPayment" class="payment-details" style="display: none;">
+            <div class="bank-details">
+              <h4>Bank Transfer Details</h4>
+              <div class="bank-info">
+                <div class="info-row">
+                  <span class="label">Bank Name:</span>
+                  <span class="value">Commercial Bank of Ceylon</span>
+                </div>
+                <div class="info-row">
+                  <span class="label">Account Number:</span>
+                  <span class="value">1234567890</span>
+                </div>
+                <div class="info-row">
+                  <span class="label">Account Name:</span>
+                  <span class="value">SkillMatch (Pvt) Ltd</span>
+                </div>
+                <div class="info-row">
+                  <span class="label">Branch:</span>
+                  <span class="value">Colombo Main Branch</span>
+                </div>
+              </div>
+              <p class="bank-note">Please include your email address as the reference when making the transfer.</p>
+            </div>
+          </div>
+
+          <!-- Mobile Payment Details -->
+          <div id="mobilePayment" class="payment-details" style="display: none;">
+            <div class="mobile-payment-options">
+              <h4>Choose Mobile Payment Provider</h4>
+              <div class="mobile-providers">
+                <button class="provider-btn" onclick="selectMobileProvider('ezcash')">
+                  <img src="https://via.placeholder.com/80x40/ff6b35/ffffff?text=eZCash" alt="eZCash">
+                </button>
+                <button class="provider-btn" onclick="selectMobileProvider('mcash')">
+                  <img src="https://via.placeholder.com/80x40/667eea/ffffff?text=mCash" alt="mCash">
+                </button>
+                <button class="provider-btn" onclick="selectMobileProvider('frimi')">
+                  <img src="https://via.placeholder.com/80x40/28a745/ffffff?text=Frimi" alt="Frimi">
+                </button>
+              </div>
+              <div class="mobile-payment-form" id="mobileForm" style="display: none;">
+                <div class="form-group">
+                  <label for="mobileNumber">Mobile Number</label>
+                  <input type="tel" id="mobileNumber" placeholder="0771234567" required>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="payment-summary">
+            <div class="summary-row">
+              <span>Subtotal:</span>
+              <span id="subtotal">Rs. 2,500</span>
+            </div>
+            <div class="summary-row">
+              <span>Tax (18%):</span>
+              <span id="tax">Rs. 450</span>
+            </div>
+            <div class="summary-row total">
+              <span>Total:</span>
+              <span id="total">Rs. 2,950</span>
+            </div>
+          </div>
+
+          <div class="payment-actions">
+            <button class="pay-btn" onclick="processPayment()">
+              <span id="payBtnText">Pay Rs. 2,950</span>
+              <span class="loading-spinner" id="paySpinner" style="display: none;">⟳</span>
+            </button>
+            <button class="cancel-btn" onclick="cancelPayment()">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interview Calendar Section -->
+    <div id="calendar" class="service-content">
+      <div class="calendar-container">
+        <div class="calendar-header">
+          <h3>Interview Calendar</h3>
+          <p>Schedule and manage your job interviews</p>
+          <div class="calendar-controls">
+            <button class="calendar-nav" onclick="changeMonth(-1)">‹</button>
+            <span class="current-month" id="currentMonth">January 2025</span>
+            <button class="calendar-nav" onclick="changeMonth(1)">›</button>
+          </div>
+        </div>
+
+        <div class="calendar-grid">
+          <div class="calendar-weekdays">
+            <div class="weekday">Sun</div>
+            <div class="weekday">Mon</div>
+            <div class="weekday">Tue</div>
+            <div class="weekday">Wed</div>
+            <div class="weekday">Thu</div>
+            <div class="weekday">Fri</div>
+            <div class="weekday">Sat</div>
+          </div>
+          <div class="calendar-days" id="calendarDays">
+            <!-- Calendar days will be generated by JavaScript -->
+          </div>
+        </div>
+
+        <div class="calendar-sidebar">
+          <div class="upcoming-interviews">
+            <h4>Upcoming Interviews</h4>
+            <div class="interview-list">
+              <div class="interview-item">
+                <div class="interview-date">
+                  <span class="day">15</span>
+                  <span class="month">Jan</span>
+                </div>
+                <div class="interview-details">
+                  <h5>Software Engineer</h5>
+                  <p>Tech Solutions Lanka</p>
+                  <span class="interview-time">2:00 PM - 3:00 PM</span>
+                </div>
+                <div class="interview-actions">
+                  <button class="reschedule-btn" onclick="rescheduleInterview(1)">Reschedule</button>
+                </div>
+              </div>
+
+              <div class="interview-item">
+                <div class="interview-date">
+                  <span class="day">18</span>
+                  <span class="month">Jan</span>
+                </div>
+                <div class="interview-details">
+                  <h5>Marketing Manager</h5>
+                  <p>ODELL</p>
+                  <span class="interview-time">10:00 AM - 11:00 AM</span>
+                </div>
+                <div class="interview-actions">
+                  <button class="reschedule-btn" onclick="rescheduleInterview(2)">Reschedule</button>
+                </div>
+              </div>
+
+              <div class="interview-item">
+                <div class="interview-date">
+                  <span class="day">22</span>
+                  <span class="month">Jan</span>
+                </div>
+                <div class="interview-details">
+                  <h5>Data Analyst</h5>
+                  <p>Pan Asia Banking</p>
+                  <span class="interview-time">3:30 PM - 4:30 PM</span>
+                </div>
+                <div class="interview-actions">
+                  <button class="reschedule-btn" onclick="rescheduleInterview(3)">Reschedule</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="calendar-legend">
+            <h4>Legend</h4>
+            <div class="legend-item">
+              <div class="legend-color interview"></div>
+              <span>Interview Scheduled</span>
+            </div>
+            <div class="legend-item">
+              <div class="legend-color available"></div>
+              <span>Available for Interview</span>
+            </div>
+            <div class="legend-item">
+              <div class="legend-color busy"></div>
+              <span>Busy/Unavailable</span>
+            </div>
+          </div>
+
+          <div class="availability-settings">
+            <h4>Set Availability</h4>
+            <form id="availabilityForm">
+              <div class="form-group">
+                <label for="availableFrom">Available From</label>
+                <input type="time" id="availableFrom" value="09:00">
+              </div>
+              <div class="form-group">
+                <label for="availableTo">Available To</label>
+                <input type="time" id="availableTo" value="17:00">
+              </div>
+              <div class="form-group">
+                <label>Available Days</label>
+                <div class="days-selector">
+                  <label class="day-checkbox">
+                    <input type="checkbox" value="monday" checked>
+                    <span>Mon</span>
+                  </label>
+                  <label class="day-checkbox">
+                    <input type="checkbox" value="tuesday" checked>
+                    <span>Tue</span>
+                  </label>
+                  <label class="day-checkbox">
+                    <input type="checkbox" value="wednesday" checked>
+                    <span>Wed</span>
+                  </label>
+                  <label class="day-checkbox">
+                    <input type="checkbox" value="thursday" checked>
+                    <span>Thu</span>
+                  </label>
+                  <label class="day-checkbox">
+                    <input type="checkbox" value="friday" checked>
+                    <span>Fri</span>
+                  </label>
+                  <label class="day-checkbox">
+                    <input type="checkbox" value="saturday">
+                    <span>Sat</span>
+                  </label>
+                  <label class="day-checkbox">
+                    <input type="checkbox" value="sunday">
+                    <span>Sun</span>
+                  </label>
+                </div>
+              </div>
+              <button type="submit" class="update-availability-btn">Update Availability</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Subscription Management Section -->
+    <div id="subscription" class="service-content">
+      <div class="subscription-container">
+        <div class="current-subscription">
+          <h3>Current Subscription</h3>
+          <div class="subscription-card">
+            <div class="subscription-info">
+              <h4>Basic Plan</h4>
+              <p class="subscription-status active">Active</p>
+              <p class="subscription-price">Rs. 0/month</p>
+              <p class="subscription-description">Free plan with basic features</p>
+            </div>
+            <div class="subscription-details">
+              <div class="detail-item">
+                <span class="label">Started:</span>
+                <span class="value">January 1, 2025</span>
+              </div>
+              <div class="detail-item">
+                <span class="label">Applications Used:</span>
+                <span class="value">3 of 5</span>
+              </div>
+              <div class="detail-item">
+                <span class="label">Next Billing:</span>
+                <span class="value">N/A</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="subscription-usage">
+          <h3>Usage Statistics</h3>
+          <div class="usage-stats">
+            <div class="usage-item">
+              <div class="usage-chart">
+                <div class="chart-circle">
+                  <svg viewBox="0 0 36 36" class="circular-chart">
+                    <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"></path>
+                    <path class="circle" stroke-dasharray="60, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"></path>
+                    <text x="18" y="20.35" class="percentage">60%</text>
+                  </svg>
+                </div>
+              </div>
+              <div class="usage-info">
+                <h4>Job Applications</h4>
+                <p>3 of 5 used this month</p>
+              </div>
+            </div>
+
+            <div class="usage-item">
+              <div class="usage-chart">
+                <div class="chart-circle">
+                  <svg viewBox="0 0 36 36" class="circular-chart">
+                    <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"></path>
+                    <path class="circle" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"></path>
+                    <text x="18" y="20.35" class="percentage">0%</text>
+                  </svg>
+                </div>
+              </div>
+              <div class="usage-info">
+                <h4>Profile Views</h4>
+                <p>Basic visibility only</p>
+              </div>
+            </div>
+
+            <div class="usage-item">
+              <div class="usage-chart">
+                <div class="chart-circle">
+                  <svg viewBox="0 0 36 36" class="circular-chart">
+                    <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"></path>
+                    <path class="circle" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"></path>
+                    <text x="18" y="20.35" class="percentage">N/A</text>
+                  </svg>
+                </div>
+              </div>
+              <div class="usage-info">
+                <h4>Resume Reviews</h4>
+                <p>Not available in Basic</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="billing-history">
+          <h3>Billing History</h3>
+          <div class="billing-table">
+            <div class="table-header">
+              <div class="table-cell">Date</div>
+              <div class="table-cell">Plan</div>
+              <div class="table-cell">Amount</div>
+              <div class="table-cell">Status</div>
+              <div class="table-cell">Actions</div>
+            </div>
+            <div class="table-row">
+              <div class="table-cell">Jan 1, 2025</div>
+              <div class="table-cell">Basic Plan</div>
+              <div class="table-cell">Rs. 0</div>
+              <div class="table-cell"><span class="status active">Active</span></div>
+              <div class="table-cell">-</div>
+            </div>
+            <div class="empty-state">
+              <p>No billing history available for free plan</p>
+              <button class="upgrade-btn" onclick="showService('payment')">Upgrade to Premium</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="subscription-actions">
+          <h3>Manage Subscription</h3>
+          <div class="action-buttons">
+            <button class="action-btn upgrade" onclick="showService('payment')">
+              <div class="btn-icon">⬆️</div>
+              <div class="btn-text">
+                <strong>Upgrade Plan</strong>
+                <p>Get more features and benefits</p>
+              </div>
+            </button>
+            <button class="action-btn pause" onclick="pauseSubscription()">
+              <div class="btn-icon">⏸️</div>
+              <div class="btn-text">
+                <strong>Pause Subscription</strong>
+                <p>Temporarily suspend your plan</p>
+              </div>
+            </button>
+            <button class="action-btn cancel" onclick="cancelSubscription()">
+              <div class="btn-icon">❌</div>
+              <div class="btn-text">
+                <strong>Cancel Subscription</strong>
+                <p>End your current subscription</p>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interview Scheduling Modal -->
+  <div id="scheduleModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeScheduleModal()">&times;</span>
+      <h2>Schedule Interview</h2>
+      <form id="scheduleForm">
+        <div class="form-group">
+          <label for="interviewDate">Date</label>
+          <input type="date" id="interviewDate" required>
+        </div>
+        <div class="form-group">
+          <label for="interviewTime">Time</label>
+          <input type="time" id="interviewTime" required>
+        </div>
+        <div class="form-group">
+          <label for="interviewDuration">Duration</label>
+          <select id="interviewDuration">
+            <option value="30">30 minutes</option>
+            <option value="60" selected>1 hour</option>
+            <option value="90">1.5 hours</option>
+            <option value="120">2 hours</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="interviewType">Interview Type</label>
+          <select id="interviewType">
+            <option value="phone">Phone Interview</option>
+            <option value="video">Video Call</option>
+            <option value="inperson">In-Person</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="interviewNotes">Notes (Optional)</label>
+          <textarea id="interviewNotes" rows="3" placeholder="Add any additional notes..."></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="submit" class="schedule-btn">Schedule Interview</button>
+          <button type="button" class="cancel-btn" onclick="closeScheduleModal()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    let currentDate = new Date();
+    let selectedPlan = null;
+
+    function toggleMenu() {
+      const navMenu = document.getElementById('navMenu');
+      navMenu.classList.toggle('active');
+    }
+
+    function showService(serviceName) {
+      // Hide all service contents
+      document.querySelectorAll('.service-content').forEach(content => {
+        content.classList.remove('active');
+      });
+      
+      // Remove active class from all tabs
+      document.querySelectorAll('.service-tab').forEach(tab => {
+        tab.classList.remove('active');
+      });
+      
+      // Show selected service
+      document.getElementById(serviceName).classList.add('active');
+      event.target.classList.add('active');
+    }
+
+    // Payment Functions
+    function selectPlan(planType) {
+      selectedPlan = planType;
+      const plans = {
+        premium: { name: 'Premium Plan', price: 2500 },
+        enterprise: { name: 'Enterprise Plan', price: 5000 }
+      };
+      
+      const plan = plans[planType];
+      const tax = Math.round(plan.price * 0.18);
+      const total = plan.price + tax;
+      
+      document.getElementById('selectedPlanName').textContent = plan.name;
+      document.getElementById('selectedPlanPrice').textContent = `Rs. ${plan.price.toLocaleString()}/month`;
+      document.getElementById('subtotal').textContent = `Rs. ${plan.price.toLocaleString()}`;
+      document.getElementById('tax').textContent = `Rs. ${tax.toLocaleString()}`;
+      document.getElementById('total').textContent = `Rs. ${total.toLocaleString()}`;
+      document.getElementById('payBtnText').textContent = `Pay Rs. ${total.toLocaleString()}`;
+      
+      document.getElementById('paymentForm').style.display = 'block';
+      document.getElementById('paymentForm').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function cancelPayment() {
+      document.getElementById('paymentForm').style.display = 'none';
+      selectedPlan = null;
+    }
+
+    // Payment method switching
+    document.querySelectorAll('input[name="paymentMethod"]').forEach(radio => {
+      radio.addEventListener('change', function() {
+        document.querySelectorAll('.payment-details').forEach(detail => {
+          detail.style.display = 'none';
+        });
+        
+        if (this.value === 'card') {
+          document.getElementById('cardPayment').style.display = 'block';
+        } else if (this.value === 'bank') {
+          document.getElementById('bankPayment').style.display = 'block';
+        } else if (this.value === 'mobile') {
+          document.getElementById('mobilePayment').style.display = 'block';
+        }
+      });
+    });
+
+    function selectMobileProvider(provider) {
+      document.querySelectorAll('.provider-btn').forEach(btn => {
+        btn.classList.remove('selected');
+      });
+      event.target.closest('.provider-btn').classList.add('selected');
+      document.getElementById('mobileForm').style.display = 'block';
+    }
+
+    function processPayment() {
+      const payBtn = document.querySelector('.pay-btn');
+      const spinner = document.getElementById('paySpinner');
+      const btnText = document.getElementById('payBtnText');
+      
+      payBtn.disabled = true;
+      spinner.style.display = 'inline-block';
+      btnText.style.opacity = '0.7';
+      
+      // Simulate payment processing
+      setTimeout(() => {
+        showNotification('Payment successful! Welcome to Premium!', 'success');
+        payBtn.disabled = false;
+        spinner.style.display = 'none';
+        btnText.style.opacity = '1';
+        document.getElementById('paymentForm').style.display = 'none';
+        
+        // Update UI to show premium features
+        setTimeout(() => {
+          showNotification('Your premium features are now active!', 'success');
+        }, 2000);
+      }, 3000);
+    }
+
+    // Calendar Functions
+    function generateCalendar(year, month) {
+      const firstDay = new Date(year, month, 1);
+      const lastDay = new Date(year, month + 1, 0);
+      const daysInMonth = lastDay.getDate();
+      const startingDayOfWeek = firstDay.getDay();
+      
+      const calendarDays = document.getElementById('calendarDays');
+      calendarDays.innerHTML = '';
+      
+      // Add empty cells for days before the first day of the month
+      for (let i = 0; i < startingDayOfWeek; i++) {
+        const emptyDay = document.createElement('div');
+        emptyDay.classList.add('calendar-day', 'empty');
+        calendarDays.appendChild(emptyDay);
+      }
+      
+      // Sample interview dates for demo
+      const interviewDates = [15, 18, 22];
+      const availableDates = [10, 12, 16, 20, 25, 28];
+      
+      // Add days of the month
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dayElement = document.createElement('div');
+        dayElement.classList.add('calendar-day');
+        dayElement.textContent = day;
+        
+        if (interviewDates.includes(day)) {
+          dayElement.classList.add('has-interview');
+          dayElement.addEventListener('click', () => showInterviewDetails(day));
+        } else if (availableDates.includes(day)) {
+          dayElement.classList.add('available');
+          dayElement.addEventListener('click', () => scheduleInterview(day));
+        }
+        
+        // Highlight today
+        const today = new Date();
+        if (year === today.getFullYear() && month === today.getMonth() && day === today.getDate()) {
+          dayElement.classList.add('today');
+        }
+        
+        calendarDays.appendChild(dayElement);
+      }
+    }
+
+    function changeMonth(direction) {
+      currentDate.setMonth(currentDate.getMonth() + direction);
+      updateCalendar();
+    }
+
+    function updateCalendar() {
+      const months = [
+        'January', 'February', 'March', 'April', 'May', 'June',
+        'July', 'August', 'September', 'October', 'November', 'December'
+      ];
+      
+      document.getElementById('currentMonth').textContent = 
+        `${months[currentDate.getMonth()]} ${currentDate.getFullYear()}`;
+      
+      generateCalendar(currentDate.getFullYear(), currentDate.getMonth());
+    }
+
+    function scheduleInterview(day) {
+      const modal = document.getElementById('scheduleModal');
+      const dateInput = document.getElementById('interviewDate');
+      
+      const selectedDate = new Date(currentDate.getFullYear(), currentDate.getMonth(), day);
+      dateInput.value = selectedDate.toISOString().split('T')[0];
+      
+      modal.style.display = 'block';
+    }
+
+    function closeScheduleModal() {
+      document.getElementById('scheduleModal').style.display = 'none';
+    }
+
+    function showInterviewDetails(day) {
+      const interviews = {
+        15: { company: 'Tech Solutions Lanka', position: 'Software Engineer', time: '2:00 PM' },
+        18: { company: 'ODELL', position: 'Marketing Manager', time: '10:00 AM' },
+        22: { company: 'Pan Asia Banking', position: 'Data Analyst', time: '3:30 PM' }
+      };
+      
+      const interview = interviews[day];
+      if (interview) {
+        showNotification(`Interview: ${interview.position} at ${interview.company} - ${interview.time}`);
+      }
+    }
+
+    function rescheduleInterview(interviewId) {
+      showNotification('Reschedule request sent to employer', 'success');
+    }
+
+    // Availability form submission
+    document.getElementById('availabilityForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      showNotification('Availability updated successfully!', 'success');
+    });
+
+    // Schedule form submission
+    document.getElementById('scheduleForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      showNotification('Interview scheduled successfully!', 'success');
+      closeScheduleModal();
+      updateCalendar(); // Refresh calendar to show new interview
+    });
+
+    // Subscription Management Functions
+    function pauseSubscription() {
+      if (confirm('Are you sure you want to pause your subscription?')) {
+        showNotification('Subscription paused successfully', 'success');
+      }
+    }
+
+    function cancelSubscription() {
+      if (confirm('Are you sure you want to cancel your subscription? This action cannot be undone.')) {
+        showNotification('Subscription cancelled. Sorry to see you go!', 'error');
+      }
+    }
+
+    // Card number formatting
+    document.getElementById('cardNumber').addEventListener('input', function(e) {
+      let value = e.target.value.replace(/\s/g, '').replace(/[^0-9]/gi, '');
+      let formattedValue = value.match(/.{1,4}/g)?.join(' ') || value;
+      if (formattedValue.length > 19) formattedValue = formattedValue.substr(0, 19);
+      e.target.value = formattedValue;
+    });
+
+    // Expiry date formatting
+    document.getElementById('expiryDate').addEventListener('input', function(e) {
+      let value = e.target.value.replace(/\D/g, '');
+      if (value.length >= 2) {
+        value = value.substring(0, 2) + '/' + value.substring(2, 4);
+      }
+      e.target.value = value;
+    });
+
+    // CVV validation
+    document.getElementById('cvv').addEventListener('input', function(e) {
+      e.target.value = e.target.value.replace(/[^0-9]/g, '');
+    });
+
+    function showNotification(message, type = 'info') {
+      const notification = document.createElement('div');
+      notification.className = `notification ${type}`;
+      notification.style.cssText = `
+        position: fixed;
+        top: 100px;
+        right: 20px;
+        background: ${type === 'success' ? '#28a745' : type === 'error' ? '#dc3545' : '#667eea'};
+        color: white;
+        padding: 15px 25px;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        z-index: 10000;
+        animation: slideIn 0.3s ease-out;
+        max-width: 300px;
+        font-weight: 500;
+      `;
+      notification.textContent = message;
+      
+      document.body.appendChild(notification);
+      
+      setTimeout(() => {
+        notification.style.animation = 'slideOut 0.3s ease-in';
+        setTimeout(() => notification.remove(), 300);
+      }, 3000);
+    }
+
+    // Initialize calendar on page load
+    document.addEventListener('DOMContentLoaded', function() {
+      updateCalendar();
+    });
+
+    // Close modal when clicking outside
+    window.onclick = function(event) {
+      const modal = document.getElementById('scheduleModal');
+      if (event.target === modal) {
+        closeScheduleModal();
+      }
+    }
+    </script>
+    </body>
+    </html>

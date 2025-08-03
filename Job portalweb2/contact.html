@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkillMatch - Contact Us</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="contact.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo">SkillMatch</div>
+      <ul id="navMenu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="jobs.html">Jobs</a></li>
+        <li><a href="categories.html">Categories</a></li>
+        <li><a href="companies.html">Companies</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+        <li><a href="paymentcalender.html">payment&calender</a></li>
+        <li><a href="login.html" class="login-btn">Login</a></li>
+        <li><a href="signup.html" class="signup-btn">SignUp</a></li>
+      </ul>
+      <div class="hamburger" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="contact-hero">
+    <div class="hero-content">
+      <h1>Get in Touch</h1>
+      <p>We're here to help you succeed. Reach out to us anytime!</p>
+    </div>
+  </section>
+
+  <!-- Contact Information -->
+  <section class="contact-info">
+    <div class="container">
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="info-icon">📍</div>
+          <h3>Our Location</h3>
+          <p>123 Business District<br>Colombo 03, Sri Lanka<br>10300</p>
+        </div>
+        
+        <div class="info-card">
+          <div class="info-icon">📞</div>
+          <h3>Phone Numbers</h3>
+          <p>General: +94 11 234 5678<br>Support: +94 11 234 5679<br>HR: +94 11 234 5680</p>
+        </div>
+        
+        <div class="info-card">
+          <div class="info-icon">✉️</div>
+          <h3>Email Addresses</h3>
+          <p>General: info@skillmatch.lk<br>Support: support@skillmatch.lk<br>Jobs: jobs@skillmatch.lk</p>
+        </div>
+        
+        <div class="info-card">
+          <div class="info-icon">🕒</div>
+          <h3>Business Hours</h3>
+          <p>Monday - Friday: 9:00 AM - 6:00 PM<br>Saturday: 9:00 AM - 1:00 PM<br>Sunday: Closed</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Form Section -->
+  <section class="contact-form-section">
+    <div class="container">
+      <div class="contact-content">
+        <div class="form-container">
+          <div class="form-header">
+            <h2>Send us a Message</h2>
+            <p>Have a question or need assistance? Fill out the form below and we'll get back to you within 24 hours.</p>
+          </div>
+          
+          <form id="contactForm" class="contact-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="firstName">First Name *</label>
+                <input type="text" id="firstName" name="firstName" required>
+              </div>
+              <div class="form-group">
+                <label for="lastName">Last Name *</label>
+                <input type="text" id="lastName" name="lastName" required>
+              </div>
+            </div>
+            
+            <div class="form-row">
+              <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" name="email" required>
+              </div>
+              <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone">
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label for="subject">Subject *</label>
+              <select id="subject" name="subject" required>
+                <option value="">Select a subject</option>
+                <option value="general">General Inquiry</option>
+                <option value="job-seeker">Job Seeker Support</option>
+                <option value="employer">Employer Services</option>
+                <option value="technical">Technical Support</option>
+                <option value="billing">Billing & Payments</option>
+                <option value="partnership">Partnership Opportunities</option>
+                <option value="feedback">Feedback & Suggestions</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            
+            <div class="form-group">
+              <label for="company">Company (Optional)</label>
+              <input type="text" id="company" name="company">
+            </div>
+            
+            <div class="form-group">
+              <label for="message">Message *</label>
+              <textarea id="message" name="message" rows="6" required placeholder="Please provide details about your inquiry..."></textarea>
+            </div>
+            
+            <div class="form-group checkbox-group">
+              <label class="checkbox-label">
+                <input type="checkbox" id="newsletter" name="newsletter">
+                <span class="checkmark"></span>
+                Subscribe to our newsletter for job market insights and updates
+              </label>
+            </div>
+            
+            <div class="form-group checkbox-group">
+              <label class="checkbox-label">
+                <input type="checkbox" id="privacy" name="privacy" required>
+                <span class="checkmark"></span>
+                I agree to the <a href="#" class="privacy-link">Privacy Policy</a> and <a href="#" class="privacy-link">Terms of Service</a> *
+              </label>
+            </div>
+            
+            <button type="submit" class="submit-btn">
+              <span class="btn-text">Send Message</span>
+              <span class="btn-loading" style="display: none;">Sending...</span>
+            </button>
+          </form>
+        </div>
+        
+        <div class="contact-sidebar">
+          <div class="sidebar-card">
+            <h3>Quick Support</h3>
+            <p>Need immediate assistance? Try these quick options:</p>
+            <ul class="quick-links">
+              <li><a href="#" class="quick-link">📚 Help Center</a></li>
+              <li><a href="#" class="quick-link">💬 Live Chat</a></li>
+              <li><a href="#" class="quick-link">❓ FAQ</a></li>
+              <li><a href="#" class="quick-link">🎥 Video Tutorials</a></li>
+            </ul>
+          </div>
+          
+          <div class="sidebar-card">
+            <h3>Job Seekers</h3>
+            <p>Get help with your job search:</p>
+            <ul class="support-list">
+              <li>Profile optimization tips</li>
+              <li>Resume writing assistance</li>
+              <li>Interview preparation</li>
+              <li>Career guidance</li>
+            </ul>
+            <a href="#" class="support-btn">Get Job Support</a>
+          </div>
+          
+          <div class="sidebar-card">
+            <h3>Employers</h3>
+            <p>Maximize your recruitment success:</p>
+            <ul class="support-list">
+              <li>Job posting optimization</li>
+              <li>Candidate screening tools</li>
+              <li>Recruitment analytics</li>
+              <li>Employer branding</li>
+            </ul>
+            <a href="#" class="support-btn">Employer Resources</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Map Section -->
+  <section class="map-section">
+    <div class="container">
+      <h2>Find Our Office</h2>
+      <div class="map-container">
+        <div class="map-placeholder">
+          <div class="map-content">
+            <div class="map-icon">🗺️</div>
+            <h3>Interactive Map</h3>
+            <p>123 Business District, Colombo 03, Sri Lanka</p>
+            <button class="directions-btn">Get Directions</button>
+          </div>
+        </div>
+        <div class="map-info">
+          <h3>Visiting Our Office</h3>
+          <div class="visit-info">
+            <div class="visit-item">
+              <strong>🚗 By Car:</strong>
+              <p>Parking available in the building's underground garage. Entrance on Galle Road.</p>
+            </div>
+            <div class="visit-item">
+              <strong>🚌 Public Transport:</strong>
+              <p>Bus stops nearby: Galle Road (Routes 100, 101, 102). Train station: Fort Railway Station (15 min walk).</p>
+            </div>
+            <div class="visit-item">
+              <strong>🏢 Building Info:</strong>
+              <p>SkillMatch offices are located on the 12th floor. Reception will assist with visitor badges.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="faq-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Frequently Asked Questions</h2>
+        <p>Quick answers to common questions</p>
+      </div>
+      
+      <div class="faq-container">
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <h4>How quickly will I receive a response to my inquiry?</h4>
+            <span class="faq-toggle">+</span>
+          </div>
+          <div class="faq-answer">
+            <p>We aim to respond to all inquiries within 24 hours during business days. For urgent matters, please call our support hotline for immediate assistance.</p>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <h4>What are your customer support hours?</h4>
+            <span class="faq-toggle">+</span>
+          </div>
+          <div class="faq-answer">
+            <p>Our customer support team is available Monday to Friday from 9:00 AM to 6:00 PM, and Saturday from 9:00 AM to 1:00 PM. We're closed on Sundays and public holidays.</p>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <h4>Can I schedule a meeting with your team?</h4>
+            <span class="faq-toggle">+</span>
+          </div>
+          <div class="faq-answer">
+            <p>Yes! We offer both in-person and virtual meetings. Please mention your preference in the contact form or call us directly to schedule an appointment.</p>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <h4>Do you provide services outside Colombo?</h4>
+            <span class="faq-toggle">+</span>
+          </div>
+          <div class="faq-answer">
+            <p>Yes, SkillMatch serves job seekers and employers across all of Sri Lanka. While our main office is in Colombo, our platform connects talent nationwide.</p>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <h4>Is there a cost for using SkillMatch services?</h4>
+            <span class="faq-toggle">+</span>
+          </div>
+          <div class="faq-answer">
+            <p>Job seekers can use our platform completely free. We offer various pricing plans for employers based on their recruitment needs. Contact us for detailed pricing information.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>SkillMatch</h3>
+          <p>Connecting talent with opportunity across Sri Lanka</p>
+          <div class="social-links">
+            <a href="#" class="social-link">Facebook</a>
+            <a href="#" class="social-link">Twitter</a>
+            <a href="#" class="social-link">LinkedIn</a>
+            <a href="#" class="social-link">Instagram</a>
+          </div>
+        </div>
+        <div class="footer-section">
+          <h4>For Job Seekers</h4>
+          <ul>
+            <li><a href="#">Browse Jobs</a></li>
+            <li><a href="#">Career Advice</a></li>
+            <li><a href="#">Resume Builder</a></li>
+            <li><a href="#">Salary Guide</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>For Employers</h4>
+          <ul>
+            <li><a href="#">Post a Job</a></li>
+            <li><a href="#">Find Candidates</a></li>
+            <li><a href="#">Recruitment Solutions</a></li>
+            <li><a href="#">Pricing</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 SkillMatch. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      const navMenu = document.getElementById('navMenu');
+      navMenu.classList.toggle('active');
+    }
+
+    function toggleFaq(element) {
+      const faqItem = element.parentElement;
+      const answer = faqItem.querySelector('.faq-answer');
+      const toggle = element.querySelector('.faq-toggle');
+      
+      faqItem.classList.toggle('active');
+      
+      if (faqItem.classList.contains('active')) {
+        answer.style.maxHeight = answer.scrollHeight + 'px';
+        toggle.textContent = '−';
+      } else {
+        answer.style.maxHeight = '0';
+        toggle.textContent = '+';
+      }
+    }
+
+    function showNotification(message, type = 'success') {
+      const notification = document.createElement('div');
+      notification.className = `notification ${type}`;
+      notification.style.cssText = `
+        position: fixed;
+        top: 100px;
+        right: 20px;
+        background: ${type === 'success' ? '#28a745' : type === 'error' ? '#dc3545' : '#667eea'};
+        color: white;
+        padding: 15px 25px;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        z-index: 10000;
+        animation: slideIn 0.3s ease-out;
+        max-width: 300px;
+        font-weight: 500;
+      `;
+      notification.textContent = message;
+      
+      document.body.appendChild(notification);
+      
+      setTimeout(() => {
+        notification.style.animation = 'slideOut 0.3s ease-in';
+        setTimeout(() => notification.remove(), 300);
+      }, 4000);
+    }
+
+    // Form submission handler
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const submitBtn = this.querySelector('.submit-btn');
+      const btnText = submitBtn.querySelector('.btn-text');
+      const btnLoading = submitBtn.querySelector('.btn-loading');
+      
+      // Show loading state
+      btnText.style.display = 'none';
+      btnLoading.style.display = 'inline';
+      submitBtn.disabled = true;
+      
+      // Simulate form submission
+      setTimeout(() => {
+        // Reset button state
+        btnText.style.display = 'inline';
+        btnLoading.style.display = 'none';
+        submitBtn.disabled = false;
+        
+        // Show success message
+        showNotification('Thank you! Your message has been sent successfully. We\'ll get back to you within 24 hours.', 'success');
+        
+        // Reset form
+        this.reset();
+      }, 2000);
+    });
+
+    // Add animation styles
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes slideIn {
+        from { transform: translateX(100%); opacity: 0; }
+        to { transform: translateX(0); opacity: 1; }
+      }
+      @keyframes slideOut {
+        from { transform: translateX(0); opacity: 1; }
+        to { transform: translateX(100%); opacity: 0; }
+      }
+    `;
+    document.head.appendChild(style);
+  </script>
+</body>
+</html>

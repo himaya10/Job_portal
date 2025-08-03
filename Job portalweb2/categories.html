@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkillMatch - Job Categories</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo">SkillMatch</div>
+      <ul id="navMenu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="jobs.html">Jobs</a></li>
+        <li><a href="categories.html" class="active">Categories</a></li>
+        <li><a href="companies.html">Companies</a></li>
+        <li><a href="about.html" class="active">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="paymentcalender.html">payment&calender</a></li>
+        <li><a href="login.html" class="login-btn">Login</a></li>
+        <li><a href="signup.html" class="signup-btn">SignUp</a></li>
+      </ul>
+      <div class="hamburger" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </nav>
+  </header>
+
+  <section class="page-header">
+    <h1>Browse Job Categories</h1>
+    <p>Find opportunities in your field of expertise</p>
+  </section>
+
+  <section class="categories-container">
+    <div class="category-search">
+      <input type="text" id="categorySearch" placeholder="Search categories..." onkeyup="searchCategories()">
+      <button onclick="clearSearch()">Clear</button>
+    </div>
+
+    <div class="category-grid" id="categoryGrid">
+      <div class="category-card" data-category="technology">
+        <div class="category-icon">💻</div>
+        <div class="category-info">
+          <span class="category-title">IT-Software / Internet</span>
+          <span class="job-count">176 Job Posts</span>
+          <p class="category-description">Software development, web design, system administration, and IT support roles.</p>
+        </div>
+        <button class="browse-btn" onclick="browseCategory('it')">Browse Jobs</button>
+      </div>
+
+      <div class="category-card" data-category="production">
+        <div class="category-icon">🏭</div>
+        <div class="category-info">
+          <span class="category-title">Production & Operations</span>
+          <span class="job-count">330 Job Posts</span>
+          <p class="category-description">Manufacturing, quality control, supply chain, and operational management positions.</p>
+        </div>
+        <button class="browse-btn" onclick="browseCategory('production')">Browse Jobs</button>
+      </div>
+
+      <div class="category-card" data-category="retail">
+        <div class="category-icon">🛍️</div>
+        <div class="category-info">
+          <span class="category-title">Retail / Fashion</span>
+          <span class="job-count">260 Job Posts</span>
+          <p class="category-description">Sales, merchandising, fashion design, and retail management opportunities.</p>
+        </div>
+        <button class="browse-btn" onclick="browseCategory('retail')">Browse Jobs</button>
+      </div>
+
+      <div class="category-card" data-category="legal">
+        <div class="category-icon">⚖️</div>
+        <div class="category-info">
+          <span class="category-title">Legal / Law</span>
+          <span class="job-count">33 Job Posts</span>
+          <p class="category-description">Legal counsel, paralegal, compliance, and law enforcement positions.</p>
+        </div>
+        <button class="browse-btn" onclick="browseCategory('legal')">Browse Jobs</button>
+      </div>
+
+      <div class="category-card" data-category="project">
+        <div class="category-icon">📊</div>
+        <div class="category-info">
+          <span class="category-title">Project Management</span>
+          <span class="job-count">37 Job Posts</span>
+          <p class="category-description">Project coordination, program management, and business analysis roles.</p>
+        </div>
+        <button class="browse-btn" onclick="browseCategory('project')">Browse Jobs</button>
+      </div>
+
+      <div class="category-card" data-category="sales">
+        <div class="category-icon">📈</div>
+        <div class="category-info">
+          <span class="category-title">Sales / Marketing</span>
+          <span class="job-count">1383 Job Posts</span>
+          <p class="category-description">Sales representatives, marketing specialists, digital marketing, and business development.</p>
+        </div>
+        <button class="browse-btn" onclick="browseCategory('sales')">Browse Jobs</button>
+      </div>
+
+      <div class="category-card" data-category="media">
+        <div class="category-icon">🎬</div>
+        <div class="category-info">
+          <span class="category-title">Media / Advertising</span>
+          <span class="job-count">242 Job Posts</span>
+          <p class="category-description">Creative design, content creation, advertising, and media production roles.</p>
+        </div>
+        <button class="browse-btn" onclick="browseCategory('media')">Browse Jobs</button>
+      </div>
+
+      <div class="category-card" data-category="qa">
+        <div class="category-icon">✅</div>
+        <div class="category-info">
+          <span class="category-title">Quality Assurance</span>
+          <span class="job-count">29 Job Posts</span>
+          <p class="category-description">Quality control, testing, compliance, and process improvement positions.</p>
+        </div>
+        <button class="browse-btn" onclick="browseCategory('qa')">Browse Jobs</button>
+      </div>
+
+      <div class="category-card" data-category="entry">
+        <div class="category-icon">🎓</div>
+        <div class="category-info">
+          <span class="category-title">School Leavers</span>
+          <span class="job-count">888 Job Posts</span>
+          <p class="category-description">Entry-level positions perfect for fresh graduates and school leavers.</p>
+        </div>
+        <button class="browse-btn" onclick="browseCategory('entry')">Browse Jobs</button>
+      </div>
+
+      <div class="category-card" data-category="energy">
+        <div class="category-icon">⚡</div>
+        <div class="category-info">
+          <span class="category-title">Oil, Gas and Nuclear</span>
+          <span class="job-count">5 Job Posts</span>
+          <p class="category-description">Energy sector roles including renewable energy and traditional power generation.</p>
+        </div>
+        <button class="browse-btn" onclick="browseCategory('energy')">Browse Jobs</button>
+      </div>
+
+      <div class="category-card" data-category="realestate">
+        <div class="category-icon">🏢</div>
+        <div class="category-info">
+          <span class="category-title">Real Estate</span>
+          <span class="job-count">21 Job Posts</span>
+          <p class="category-description">Property management, real estate sales, and property development opportunities.</p>
+        </div>
+        <button class="browse-btn" onclick="browseCategory('realestate')">Browse Jobs</button>
+      </div>
+
+      <div class="category-card" data-category="science">
+        <div class="category-icon">🔬</div>
+        <div class="category-info">
+          <span class="category-title">Science / Research</span>
+          <span class="job-count">81 Job Posts</span>
+          <p class="category-description">Research positions, laboratory work, and scientific development roles.</p>
+        </div>
+        <button class="browse-btn" onclick="browseCategory('science')">Browse Jobs</button>
+      </div>
+
+      <div class="category-card" data-category="pharma">
+        <div class="category-icon">💊</div>
+        <div class="category-info">
+          <span class="category-title">Pharmaceutical</span>
+          <span class="job-count">82 Job Posts</span>
+          <p class="category-description">Pharmaceutical research, drug development, and medical industry positions.</p>
+        </div>
+        <button class="browse-btn" onclick="browseCategory('pharma')">Browse Jobs</button>
+      </div>
+
+      <div class="category-card" data-category="finance">
+        <div class="category-icon">💰</div>
+        <div class="category-info">
+          <span class="category-title">Banking / Finance</span>
+          <span class="job-count">245 Job Posts</span>
+          <p class="category-description">Banking, financial analysis, accounting, and investment opportunities.</p>
+        </div>
+        <button class="browse-btn" onclick="browseCategory('finance')">Browse Jobs</button>
+      </div>
+
+      <div class="category-card" data-category="healthcare">
+        <div class="category-icon">🏥</div>
+        <div class="category-info">
+          <span class="category-title">Healthcare / Medical</span>
+          <span class="job-count">156 Job Posts</span>
+          <p class="category-description">Medical professionals, nursing, healthcare administration, and medical research.</p>
+        </div>
+        <button class="browse-btn" onclick="browseCategory('healthcare')">Browse Jobs</button>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function toggleMenu() {
+      const navMenu = document.getElementById('navMenu');
+      navMenu.classList.toggle('active');
+    }
+
+    function searchCategories() {
+      const searchTerm = document.getElementById('categorySearch').value.toLowerCase();
+      const categoryCards = document.querySelectorAll('.category-card');
+      
+      categoryCards.forEach(card => {
+        const title = card.querySelector('.category-title').textContent.toLowerCase();
+        const description = card.querySelector('.category-description').textContent.toLowerCase();
+        
+        if (title.includes(searchTerm) || description.includes(searchTerm)) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    function clearSearch() {
+      document.getElementById('categorySearch').value = '';
+      const categoryCards = document.querySelectorAll('.category-card');
+      categoryCards.forEach(card => {
+        card.style.display = 'block';
+      });
+    }
+
+    function browseCategory(category) {
+      window.location.href = `jobs.html?category=${category}`;
+    }
+
+    function showNotification(message, type = 'info') {
+      const notification = document.createElement('div');
+      notification.className = `notification ${type}`;
+      notification.style.cssText = `
+        position: fixed;
+        top: 100px;
+        right: 20px;
+        background: ${type === 'success' ? '#28a745' : type === 'error' ? '#dc3545' : '#667eea'};
+        color: white;
+        padding: 15px 25px;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        z-index: 10000;
+        animation: slideIn 0.3s ease-out;
+        max-width: 300px;
+        font-weight: 500;
+      `;
+      notification.textContent = message;
+      
+      document.body.appendChild(notification);
+      
+      setTimeout(() => {
+        notification.style.animation = 'slideOut 0.3s ease-in';
+        setTimeout(() => notification.remove(), 300);
+      }, 3000);
+    }
+
+    // Add styles
+    const style = document.createElement('style');
+    style.textContent = `
+      
+      }
+    `;
+    document.head.appendChild(style);
+  </script>
+</body>
+</html>

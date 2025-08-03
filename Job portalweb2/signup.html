@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkillMatch - Sign Up</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo">SkillMatch</div>
+      <ul id="navMenu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="jobs.html">Jobs</a></li>
+        <li><a href="categories.html">Categories</a></li>
+        <li><a href="companies.html">Companies</a></li>
+        <li><a href="about.html" class="active">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+         <li><a href="paymentcalender.html">payment&calender</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="signup.html" class="active">SignUp</a></li>
+      </ul>
+      <div class="hamburger" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </nav>
+  </header>
+
+  <section class="auth-container">
+    <div class="auth-card signup-card">
+      <div class="auth-header">
+        <h1>Join SkillMatch</h1>
+        <p>Create your account and start your career journey</p>
+      </div>
+
+      <!-- Account Type Selection -->
+      <div class="account-type-selector">
+        <h3>I want to:</h3>
+        <div class="type-options">
+          <label class="type-option">
+            <input type="radio" name="accountType" value="jobseeker" checked>
+            <div class="option-card">
+              <div class="option-icon">👤</div>
+              <h4>Find Jobs</h4>
+              <p>Looking for career opportunities</p>
+            </div>
+          </label>
+          <label class="type-option">
+            <input type="radio" name="accountType" value="employer">
+            <div class="option-card">
+              <div class="option-icon">🏢</div>
+              <h4>Hire Talent</h4>
+              <p>Post jobs and find candidates</p>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <form class="auth-form" id="signupForm">
+        <!-- Personal Information -->
+        <div class="form-section">
+          <h3>Personal Information</h3>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName">First Name *</label>
+              <input type="text" id="firstName" name="firstName" placeholder="Enter first name" required>
+              <span class="error-message" id="firstNameError"></span>
+            </div>
+            <div class="form-group">
+              <label for="lastName">Last Name *</label>
+              <input type="text" id="lastName" name="lastName" placeholder="Enter last name" required>
+              <span class="error-message" id="lastNameError"></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="email" placeholder="Enter your email" required>
+            <span class="error-message" id="emailError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone Number *</label>
+            <input type="tel" id="phone" name="phone" placeholder="Enter phone number" required>
+            <span class="error-message" id="phoneError"></span>
+          </div>
+        </div>
+
+        <!-- Job Seeker Specific Fields -->
+        <div class="form-section" id="jobseekerFields">
+          <h3>Professional Information</h3>
+          
+          <div class="form-group">
+            <label for="experience">Experience Level *</label>
+            <select id="experience" name="experience" required>
+              <option value="">Select experience level</option>
+              <option value="fresher">Fresher (0-1 years)</option>
+              <option value="junior">Junior (1-3 years)</option>
+              <option value="mid">Mid-level (3-5 years)</option>
+              <option value="senior">Senior (5-10 years)</option>
+              <option value="expert">Expert (10+ years)</option>
+            </select>
+            <span class="error-message" id="experienceError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="skills">Key Skills *</label>
+            <input type="text" id="skills" name="skills" placeholder="e.g., JavaScript, Python, Marketing" required>
+            <small>Separate skills with commas</small>
+            <span class="error-message" id="skillsError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="currentSalary">Current Salary (Optional)</label>
+            <select id="currentSalary" name="currentSalary">
+              <option value="">Select salary range</option>
+              <option value="0-50000">Below Rs. 50,000</option>
+              <option value="50000-100000">Rs. 50,000 - 100,000</option>
+              <option value="100000-200000">Rs. 100,000 - 200,000</option>
+              <option value="200000-500000">Rs. 200,000 - 500,000</option>
+              <option value="500000+">Above Rs. 500,000</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Employer Specific Fields -->
+        <div class="form-section" id="employerFields" style="display: none;">
+          <h3>Company Information</h3>
+          
+          <div class="form-group">
+            <label for="companyName">Company Name *</label>
+            <input type="text" id="companyName" name="companyName" placeholder="Enter company name">
+            <span class="error-message" id="companyNameError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="industry">Industry *</label>
+            <select id="industry" name="industry">
+              <option value="">Select industry</option>
+              <option value="technology">Technology</option>
+              <option value="finance">Finance & Banking</option>
+              <option value="healthcare">Healthcare</option>
+              <option value="education">Education</option>
+              <option value="retail">Retail</option>
+              <option value="manufacturing">Manufacturing</option>
+              <option value="other">Other</option>
+            </select>
+            <span class="error-message" id="industryError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="companySize">Company Size *</label>
+            <select id="companySize" name="companySize">
+              <option value="">Select company size</option>
+              <option value="1-10">1-10 employees</option>
+              <option value="11-50">11-50 employees</option>
+              <option value="51-200">51-200 employees</option>
+              <option value="201-1000">201-1000 employees</option>
+              <option value="1000+">1000+ employees</option>
+            </select>
+            <span class="error-message" id="companySizeError"></span>
+          </div>
+        </div>
+
+        <!-- Location and Password -->
+        <div class="form-section">
+          <div class="form-group">
+            <label for="location">Location *</label>
+            <select id="location" name="location" required>
+              <option value="">Select location</option>
+              <option value="colombo">Colombo</option>
+              <option value="kandy">Kandy</option>
+              <option value="galle">Galle</option>
+              <option value="negombo">Negombo</option>
+              <option value="jaffna">Jaffna</option>
+              <option value="other">Other</option>
+            </select>
+            <span class="error-message" id="locationError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password *</label>
+            <div class="password-input">
+              <input type="password" id="password" name="password" placeholder="Create a strong password" required>
+              <button type="button" class="password-toggle" onclick="togglePassword('password')">
+                <span id="passwordToggleIcon">👁️</span>
+              </button>
+            </div>
+            <div class="password-strength">
+              <div class="strength-bar" id="strengthBar"></div>
+              <span class="strength-text" id="strengthText">Password strength</span>
+            </div>
+            <span class="error-message" id="passwordError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="confirmPassword">Confirm Password *</label>
+            <div class="password-input">
+              <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm your password" required>
+              <button type="button" class="password-toggle" onclick="togglePassword('confirmPassword')">
+                <span id="confirmPasswordToggleIcon">👁️</span>
+              </button>
+            </div>
+            <span class="error-message" id="confirmPasswordError"></span>
+          </div>
+        </div>
+
+        <!-- Terms and Conditions -->
+        <div class="form-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="agreeTerms" required>
+            <span class="checkmark"></span>
+            I agree to the <a href="#terms" onclick="showTerms()">Terms & Conditions</a> and <a href="#privacy" onclick="showPrivacy()">Privacy Policy</a>
+          </label>
+          <span class="error-message" id="termsError"></span>
+        </div>
+
+        <div class="form-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="newsletter">
+            <span class="checkmark"></span>
+            Subscribe to job alerts and newsletters
+          </label>
+        </div>
+
+        <button type="submit" class="auth-btn" id="signupBtn">
+          Create Account
+          <span class="loading-spinner" id="signupSpinner" style="display: none;">⟳</span>
+        </button>
+
+        <div class="auth-divider">
+          <span>Or continue with</span>
+        </div>
+
+        <div class="social-login">
+          <button type="button" class="social-btn google-btn" onclick="socialSignup('google')">
+            <span class="social-icon">G</span>
+            Google
+          </button>
+          <button type="button" class="social-btn facebook-btn" onclick="socialSignup('facebook')">
+            <span class="social-icon">f</span>
+            Facebook
+          </button>
+        </div>
+
+        <div class="auth-footer">
+          <p>Already have an account? <a href="login.html">Sign in here</a></p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Terms and Conditions Modal -->
+  <div id="termsModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeTermsModal()">&times;</span>
+      <h2>Terms & Conditions</h2>
+      <div class="terms-content">
+        <h3>1. Acceptance of Terms</h3>
+        <p>By using SkillMatch, you agree to be bound by these Terms and Conditions.</p>
+        
+        <h3>2. User Accounts</h3>
+        <p>You are responsible for maintaining the confidentiality of your account information.</p>
+        
+        <h3>3. Job Postings</h3>
+        <p>Employers must ensure all job postings are accurate and legal.</p>
+        
+        <h3>4. Privacy</h3>
+        <p>We respect your privacy and handle your data according to our Privacy Policy.</p>
+        
+        <h3>5. Prohibited Uses</h3>
+        <p>You may not use our service for any unlawful or prohibited activities.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Mobile menu toggle
+    function toggleMenu() {
+      const navMenu = document.getElementById('navMenu');
+      navMenu.classList.toggle('active');
+    }
+
+    // Account type toggle
+    document.querySelectorAll('input[name="accountType"]').forEach(radio => {
+      radio.addEventListener('change', function() {
+        const jobseekerFields = document.getElementById('jobseekerFields');
+        const employerFields = document.getElementById('employerFields');
+        
+        if (this.value === 'jobseeker') {
+          jobseekerFields.style.display = 'block';
+          employerFields.style.display = 'none';
+          // Make jobseeker fields required
+          document.getElementById('experience').required = true;
+          document.getElementById('skills').required = true;
+          // Make employer fields not required
+          document.getElementById('companyName').required = false;
+          document.getElementById('industry').required = false;
+          document.getElementById('companySize').required = false;
+        } else {
+          jobseekerFields.style.display = 'none';
+          employerFields.style.display = 'block';
+          // Make employer fields required
+          document.getElementById('companyName').required = true;
+          document.getElementById('industry').required = true;
+          document.getElementById('companySize').required = true;
+          // Make jobseeker fields not required
+          document.getElementById('experience').required = false;
+          document.getElementById('skills').required = false;
+        }
+      });
+    });
+
+    // Toggle password visibility
+    function togglePassword(fieldId) {
+      const passwordInput = document.getElementById(fieldId);
+      const toggleIcon = document.getElementById(fieldId + 'ToggleIcon');
+      
+      if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        toggleIcon.textContent = '🙈';
+      } else {
+        passwordInput.type = 'password';
+        toggleIcon.textContent = '👁️';
+      }
+    }
+
+    // Password strength checker
+    document.getElementById('password').addEventListener('input', function() {
+      const password = this.value;
+      const strengthBar = document.getElementById('strengthBar');
+      const strengthText = document.getElementById('strengthText');
+      
+      let strength = 0;
+      let feedback = '';
+      
+      if (password.length >= 8) strength++;
+      if (/[a-z]/.test(password)) strength++;
+      if (/[A-Z]/.test(password)) strength++;
+      if (/[0-9]/.test(password)) strength++;
+      if (/[^A-Za-z0-9]/.test(password)) strength++;
+      
+      switch (strength) {
+        case 0:
+        case 1:
+          strengthBar.style.width = '20%';
+          strengthBar.style.background = '#dc3545';
+          feedback = 'Very Weak';
+          break;
+        case 2:
+          strengthBar.style.width = '40%';
+          strengthBar.style.background = '#fd7e14';
+          feedback = 'Weak';
+          break;
+        case 3:
+          strengthBar.style.width = '60%';
+          strengthBar.style.background = '#ffc107';
+          feedback = 'Fair';
+          break;
+        case 4:
+          strengthBar.style.width = '80%';
+          strengthBar.style.background = '#28a745';
+          feedback = 'Good';
+          break;
+        case 5:
+          strengthBar.style.width = '100%';
+          strengthBar.style.background = '#20c997';
+          feedback = 'Excellent';
+          break;
+      }
+      
+      strengthText.textContent = feedback;
+    });
+
+    // Form validation
+    function validateForm() {
+      const accountType = document.querySelector('input[name="accountType"]:checked').value;
+      let isValid = true;
+
+      // Clear all errors
+      document.querySelectorAll('.error-message').forEach(el => el.textContent = '');
+
+      // Basic validation
+      const firstName = document.getElementById('firstName').value.trim();
+      if (!firstName) {
+        document.getElementById('firstNameError').textContent = 'First name is required';
+        isValid = false;
+      }
+
+      const lastName = document.getElementById('lastName').value.trim();
+      if (!lastName) {
+        document.getElementById('lastNameError').textContent = 'Last name is required';
+        isValid = false;
+      }
+
+      const email = document.getElementById('email').value.trim();
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!email) {
+        document.getElementById('emailError').textContent = 'Email is required';
+        isValid = false;
+      } else if (!emailRegex.test(email)) {
+        document.getElementById('emailError').textContent = 'Please enter a valid email';
+        isValid = false;
+      }
+
+      const phone = document.getElementById('phone').value.trim();
+      const phoneRegex = /^[0-9]{10}$/;
+      if (!phone) {
+        document.getElementById('phoneError').textContent = 'Phone number is required';
+        isValid = false;
+      } else if (!phoneRegex.test(phone.replace(/\D/g, ''))) {
+        document.getElementById('phoneError').textContent = 'Please enter a valid 10-digit phone number';
+        isValid = false;
+      }
+
+      // Account type specific validation
+      if (accountType === 'jobseeker') {
+        const experience = document.getElementById('experience').value;
+        if (!experience) {
+          document.getElementById('experienceError').textContent = 'Experience level is required';
+          isValid = false;
+        }
+
+        const skills = document.getElementById('skills').value.trim();
+        if (!skills) {
+          document.getElementById('skillsError').textContent = 'Skills are required';
+          isValid = false;
+        }
+      } else {
+        const companyName = document.getElementById('companyName').value.trim();
+        if (!companyName) {
+          document.getElementById('companyNameError').textContent = 'Company name is required';
+          isValid = false;
+        }
+
+        const industry = document.getElementById('industry').value;
+        if (!industry) {
+          document.getElementById('industryError').textContent = 'Industry is required';
+          isValid = false;
+        }
+
+        const companySize = document.getElementById('companySize').value;
+        if (!companySize) {
+          document.getElementById('companySizeError').textContent = 'Company size is required';
+          isValid = false;
+        }
+      }
+
+      const location = document.getElementById('location').value;
+      if (!location) {
+        document.getElementById('locationError').textContent = 'Location is required';
+        isValid = false;
+      }
+
+      const password = document.getElementById('password').value;
+      if (!password) {
+        document.getElementById('passwordError').textContent = 'Password is required';
+        isValid = false;
+      } else if (password.length < 8) {
+        document.getElementById('passwordError').textContent = 'Password must be at least 8 characters';
+        isValid = false;
+      }
+
+      const confirmPassword = document.getElementById('confirmPassword').value;
+      if (!confirmPassword) {
+        document.getElementById('confirmPasswordError').textContent = 'Please confirm your password';
+        isValid = false;
+      } else if (password !== confirmPassword) {
+        document.getElementById('confirmPasswordError').textContent = 'Passwords do not match';
+        isValid = false;
+      }
+
+      const agreeTerms = document.getElementById('agreeTerms').checked;
+      if (!agreeTerms) {
+        document.getElementById('termsError').textContent = 'You must agree to the terms and conditions';
+        isValid = false;
+      }
+
+      return isValid;
+    }
+
+    // Form submission
+    document.getElementById('signupForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      if (!validateForm()) {
+        showNotification('Please fix the errors and try again', 'error');
+        return;
+      }
+
+      const signupBtn = document.getElementById('signupBtn');
+      const spinner = document.getElementById('signupSpinner');
+      signupBtn.disabled = true;
+      spinner.style.display = 'inline-block';
+
+      // Collect form data
+      const formData = {
+        accountType: document.querySelector('input[name="accountType"]:checked').value,
+        firstName: document.getElementById('firstName').value.trim(),
+        lastName: document.getElementById('lastName').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        phone: document.getElementById('phone').value.trim(),
+        location: document.getElementById('location').value,
+        password: document.getElementById('password').value,
+        newsletter: document.getElementById('newsletter').checked
+      };
+
+      // Add account type specific data
+      if (formData.accountType === 'jobseeker') {
+        formData.experience = document.getElementById('experience').value;
+        formData.skills = document.getElementById('skills').value.trim();
+        formData.currentSalary = document.getElementById('currentSalary').value;
+      } else {
+        formData.companyName = document.getElementById('companyName').value.trim();
+        formData.industry = document.getElementById('industry').value;
+        formData.companySize = document.getElementById('companySize').value;
+      }
+
+      // Simulate API call
+      setTimeout(() => {
+        // Check if email already exists (demo)
+        const existingEmails = ['test@example.com', 'admin@skillmatch.com'];
+        
+        if (existingEmails.includes(formData.email)) {
+          showNotification('Email already exists. Please use a different email.', 'error');
+          signupBtn.disabled = false;
+          spinner.style.display = 'none';
+          return;
+        }
+
+        // Store user data
+        const userData = {
+          ...formData,
+          id: Date.now(),
+          registrationDate: new Date().toISOString(),
+          verified: false
+        };
+
+        // Save to localStorage (in real app, send to server)
+        localStorage.setItem('skillmatch_user', JSON.stringify(userData));
+        
+        showNotification('Account created successfully! Welcome to SkillMatch!', 'success');
+        
+        setTimeout(() => {
+          window.location.href = formData.accountType === 'employer' ? 'companies.html' : 'jobs.html';
+        }, 2000);
+      }, 2000);
+    });
+
+    // Social signup
+    function socialSignup(provider) {
+      showNotification(`${provider} signup coming soon!`);
+    }
+
+    // Show terms modal
+    function showTerms() {
+      document.getElementById('termsModal').style.display = 'block';
+    }
+
+    // Show privacy policy
+    function showPrivacy() {
+      showNotification('Privacy Policy coming soon!');
+    }
+
+    // Close terms modal
+    function closeTermsModal() {
+      document.getElementById('termsModal').style.display = 'none';
+    }
+
+    // Notification system
+    function showNotification(message, type = 'info') {
+      const existingNotifications = document.querySelectorAll('.notification');
+      existingNotifications.forEach(n => n.remove());
+      
+      const notification = document.createElement('div');
+      notification.className = `notification ${type}`;
+      notification.style.cssText = `
+        position: fixed;
+        top: 100px;
+        right: 20px;
+        background: ${type === 'success' ? '#28a745' : type === 'error' ? '#dc3545' : '#667eea'};
+        color: white;
+        padding: 15px 25px;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        z-index: 10000;
+        animation: slideIn 0.3s ease-out;
+        max-width: 300px;
+        font-weight: 500;
+      `;
+      notification.textContent = message;
+      
+      document.body.appendChild(notification);
+      
+      setTimeout(() => {
+        notification.style.animation = 'slideOut 0.3s ease-in';
+        setTimeout(() => notification.remove(), 300);
+      }, 3000);
+    }
+
+    // Close modal when clicking outside
+    window.onclick = function(event) {
+      const modal = document.getElementById('termsModal');
+      if (event.target === modal) {
+        closeTermsModal();
+      }
+    }
+
+    // Check if user is already logged in
+    document.addEventListener('DOMContentLoaded', function() {
+      const userData = localStorage.getItem('skillmatch_user');
+      if (userData) {
+        showNotification('You are already logged in. Redirecting...', 'info');
+        setTimeout(() => {
+          const user = JSON.parse(userData);
+          window.location.href = user.type === 'employer' ? 'companies.html' : 'jobs.html';
+        }, 2000);
+      }
+    });
+
+    // Add animation styles
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes slideIn {
+        from { transform: translateX(100%); opacity: 0; }
+        to { transform: translateX(0); opacity: 1; }
+      }
+      @keyframes slideOut {
+        from { transform: translateX(0); opacity: 1; }
+        to { transform: translateX(100%); opacity: 0; }
+      }
+      .loading-spinner {
+        animation: spin 1s linear infinite;
+      }
+      @keyframes spin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+    `;
+    document.head.appendChild(style);

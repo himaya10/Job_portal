@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkillMatch - Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+  <div class="logo">SkillMatch</div>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="jobs.html">Jobs</a></li>
+    <li><a href="categories.html">Categories</a></li>
+    <li><a href="companies.html">Companies</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="paymentcalender.html">Payment & Calendar</a></li>
+    <li><a href="login.html" class="login-btn">Login</a></li>
+    <li><a href="signup.html" class="signup-btn">SignUp</a></li>
+  </ul>
+</nav>
+
+  </header>
+
+  <nav class="navbar">
+  <div class="logo">SkillMatch</div>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#">Home</a></li>
+    <li><a href="#">Jobs</a></li>
+    <li><a href="#">Companies</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+</nav>
+
+
+  <section id="home" class="section">
+    <div class="hero-content">
+      <h1>SkillMatch</h1>
+      <p>"Discover. Apply. Succeed."</p>
+      <div class="hero-buttons">
+        <a href="jobs.html" class="cta-button">Explore Jobs</a>
+        <a href="signup.html" class="cta-button secondary">Join Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Stats Section -->
+  <section class="stats-section">
+    <div class="stats-container">
+      <div class="stat-card">
+        <h3>2,500+</h3>
+        <p>Active Jobs</p>
+      </div>
+      <div class="stat-card">
+        <h3>500+</h3>
+        <p>Companies</p>
+      </div>
+      <div class="stat-card">
+        <h3>10,000+</h3>
+        <p>Job Seekers</p>
+      </div>
+      <div class="stat-card">
+        <h3>95%</h3>
+        <p>Success Rate</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section class="how-it-works">
+    <h2>How SkillMatch Works</h2>
+    <div class="steps-container">
+      <div class="step">
+        <div class="step-icon">1</div>
+        <h3>Create Profile</h3>
+        <p>Sign up and create your professional profile with skills and experience</p>
+      </div>
+      <div class="step">
+        <div class="step-icon">2</div>
+        <h3>Search Jobs</h3>
+        <p>Browse through thousands of job opportunities from top companies</p>
+      </div>
+      <div class="step">
+        <div class="step-icon">3</div>
+        <h3>Apply & Connect</h3>
+        <p>Apply to jobs that match your skills and get connected with employers</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Jobs Preview -->
+  <section class="featured-preview">
+    <h2>Featured Job Opportunities</h2>
+    <div class="job-preview-grid">
+      <div class="job-preview-card">
+        <img src="odell2.png" alt="ODELL">
+        <h3>Assistant Engineer</h3>
+        <p>ODELL - Colombo</p>
+        <span class="salary">Rs. 80,000 - 120,000</span>
+      </div>
+      <div class="job-preview-card">
+        <img src="pan.jpg" alt="Pan Asia Banking">
+        <h3>Legal Officer</h3>
+        <p>Pan Asia Banking - Colombo</p>
+        <span class="salary">Rs. 100,000 - 150,000</span>
+      </div>
+      <div class="job-preview-card">
+        <img src="Dia.png" alt="Dialog Finance">
+        <h3>Assistant Manager</h3>
+        <p>Dialog Finance - Kandy</p>
+        <span class="salary">Rs. 90,000 - 130,000</span>
+      </div>
+    </div>
+    <div class="view-all-btn">
+      <a href="jobs.html" class="cta-button">View All Jobs</a>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="testimonials">
+    <h2>What Our Users Say</h2>
+    <div class="testimonials-container">
+      <div class="testimonial">
+        <p>"SkillMatch helped me find my dream job in just 2 weeks! The platform is user-friendly and has amazing job opportunities."</p>
+        <div class="testimonial-author">
+          <strong>Priya Silva</strong>
+          <span>Software Engineer at Dialog</span>
+        </div>
+      </div>
+      <div class="testimonial">
+        <p>"Great platform for finding quality candidates. We've hired 5 excellent employees through SkillMatch this year."</p>
+        <div class="testimonial-author">
+          <strong>Rajesh Kumar</strong>
+          <span>HR Manager at ODELL</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>SkillMatch</h3>
+        <p>Your gateway to career success in Sri Lanka.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="jobs.html">Find Jobs</a></li>
+          <li><a href="companies.html">Companies</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>For Employers</h4>
+        <ul>
+          <li><a href="#post-job">Post a Job</a></li>
+          <li><a href="#employer-signup">Employer Signup</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 SkillMatch. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+   const jobList = [
+    {
+      title: "Assistant Engineer",
+      company: "ODELL",
+      location: "Colombo",
+      salary: "Rs. 80,000 - 120,000",
+      logo: "odell2.png"
+    },
+    {
+      title: "Legal Officer",
+      company: "Pan Asia Banking",
+      location: "Colombo",
+      salary: "Rs. 100,000 - 150,000",
+      logo: "pan.jpg"
+    },
+    {
+      title: "Assistant Manager",
+      company: "Dialog Finance",
+      location: "Kandy",
+      salary: "Rs. 90,000 - 130,000",
+      logo: "Dia.png"
+    }
+  ];
+
+  const jobGrid = document.querySelector('.job-preview-grid');
+  jobGrid.innerHTML = '';
+
+  jobList.forEach(job => {
+    const jobCard = document.createElement('div');
+    jobCard.classList.add('job-preview-card');
+    jobCard.innerHTML = `
+      <img src="${job.logo}" alt="${job.company}">
+      <h3>${job.title}</h3>
+      <p>${job.company} - ${job.location}</p>
+      <span class="salary">${job.salary}</span>
+    `;
+    jobGrid.appendChild(jobCard);
+  });
+
+  const toggle = document.getElementById('menu-toggle');
+  const navLinks = document.getElementById('nav-links');
+
+  toggle.addEventListener('click', () => {
+    navLinks.classList.toggle('show');
+  });
+  
+</script>
+
+</body>
+</html>

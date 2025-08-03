@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkillMatch - Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo">SkillMatch</div>
+      <ul id="navMenu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="jobs.html">Jobs</a></li>
+        <li><a href="categories.html">Categories</a></li>
+        <li><a href="companies.html">Companies</a></li>
+        <li><a href="about.html" class="active">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+         <li><a href="paymentcalender.html">payment&calender</a></li>
+        <li><a href="login.html" class="active">Login</a></li>
+        <li><a href="signup.html">SignUp</a></li>
+      </ul>
+      <div class="hamburger" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </nav>
+  </header>
+
+  <section class="auth-container">
+    <div class="auth-card">
+      <div class="auth-header">
+        <h1>Welcome Back!</h1>
+        <p>Sign in to your SkillMatch account</p>
+      </div>
+
+      <form class="auth-form" id="loginForm">
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="Enter your email" required>
+          <span class="error-message" id="emailError"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="password-input">
+            <input type="password" id="password" name="password" placeholder="Enter your password" required>
+            <button type="button" class="password-toggle" onclick="togglePassword()">
+              <span id="toggleIcon">👁️</span>
+            </button>
+          </div>
+          <span class="error-message" id="passwordError"></span>
+        </div>
+
+        <div class="form-options">
+          <label class="checkbox-label">
+            <input type="checkbox" id="rememberMe">
+            <span class="checkmark"></span>
+            Remember me
+          </label>
+          <a href="#forgot-password" class="forgot-link">Forgot Password?</a>
+        </div>
+
+        <button type="submit" class="auth-btn" id="loginBtn">
+          Sign In
+          <span class="loading-spinner" id="loginSpinner" style="display: none;">⟳</span>
+        </button>
+
+        <div class="auth-divider">
+          <span>Or continue with</span>
+        </div>
+
+        <div class="social-login">
+          <button type="button" class="social-btn google-btn" onclick="socialLogin('google')">
+            <span class="social-icon">G</span>
+            Google
+          </button>
+          <button type="button" class="social-btn facebook-btn" onclick="socialLogin('facebook')">
+            <span class="social-icon">f</span>
+            Facebook
+          </button>
+        </div>
+
+        <div class="auth-footer">
+          <p>Don't have an account? <a href="signup.html">Sign up here</a></p>
+        </div>
+      </form>
+    </div>
+
+    <!-- Demo Credentials Box -->
+    <div class="demo-credentials">
+      <h3>Demo Credentials</h3>
+      <div class="demo-user">
+        <strong>Job Seeker:</strong>
+        <p>Email: user@skillmatch.com</p>
+        <p>Password: password123</p>
+        <button onclick="fillDemoCredentials('user')">Use Demo Account</button>
+      </div>
+      <div class="demo-user">
+        <strong>Employer:</strong>
+        <p>Email: employer@skillmatch.com</p>
+        <p>Password: employer123</p>
+        <button onclick="fillDemoCredentials('employer')">Use Employer Account</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Forgot Password Modal -->
+  <div id="forgotPasswordModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeForgotModal()">&times;</span>
+      <h2>Reset Password</h2>
+      <form id="forgotPasswordForm">
+        <div class="form-group">
+          <label for="resetEmail">Email Address</label>
+          <input type="email" id="resetEmail" placeholder="Enter your email address" required>
+        </div>
+        <button type="submit" class="auth-btn">Send Reset Link</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Mobile menu toggle
+    function toggleMenu() {
+      const navMenu = document.getElementById('navMenu');
+      navMenu.classList.toggle('active');
+    }
+
+    // Toggle password visibility
+    function togglePassword() {
+      const passwordInput = document.getElementById('password');
+      const toggleIcon = document.getElementById('toggleIcon');
+      
+      if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        toggleIcon.textContent = '🙈';
+      } else {
+        passwordInput.type = 'password';
+        toggleIcon.textContent = '👁️';
+      }
+    }
+
+    // Fill demo credentials
+    function fillDemoCredentials(userType) {
+      if (userType === 'user') {
+        document.getElementById('email').value = 'user@skillmatch.com';
+        document.getElementById('password').value = 'password123';
+      } else if (userType === 'employer') {
+        document.getElementById('email').value = 'employer@skillmatch.com';
+        document.getElementById('password').value = 'employer123';
+      }
+      showNotification(`Demo ${userType} credentials filled!`);
+    }
+
+    // Form validation
+    function validateForm() {
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      let isValid = true;
+
+      // Clear previous errors
+      document.getElementById('emailError').textContent = '';
+      document.getElementById('passwordError').textContent = '';
+
+      // Email validation
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!email) {
+        document.getElementById('emailError').textContent = 'Email is required';
+        isValid = false;
+      } else if (!emailRegex.test(email)) {
+        document.getElementById('emailError').textContent = 'Please enter a valid email';
+        isValid = false;
+      }
+
+      // Password validation
+      if (!password) {
+        document.getElementById('passwordError').textContent = 'Password is required';
+        isValid = false;
+      } else if (password.length < 6) {
+        document.getElementById('passwordError').textContent = 'Password must be at least 6 characters';
+        isValid = false;
+      }
+
+      return isValid;
+    }
+
+    // Login form submission
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      if (!validateForm()) {
+        return;
+      }
+
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      const rememberMe = document.getElementById('rememberMe').checked;
+
+      // Show loading
+      const loginBtn = document.getElementById('loginBtn');
+      const spinner = document.getElementById('loginSpinner');
+      loginBtn.disabled = true;
+      spinner.style.display = 'inline-block';
+
+      // Simulate API call
+      setTimeout(() => {
+        // Demo authentication
+        const validUsers = {
+          'user@skillmatch.com': { password: 'password123', type: 'jobseeker', name: 'John Doe' },
+          'employer@skillmatch.com': { password: 'employer123', type: 'employer', name: 'ABC Company' }
+        };
+
+        if (validUsers[email] && validUsers[email].password === password) {
+          // Store user session
+          const userData = {
+            email: email,
+            name: validUsers[email].name,
+            type: validUsers[email].type,
+            loginTime: new Date().toISOString()
+          };
+          
+          localStorage.setItem('skillmatch_user', JSON.stringify(userData));
+          
+          if (rememberMe) {
+            localStorage.setItem('skillmatch_remember', 'true');
+          }
+
+          showNotification('Login successful! Redirecting...', 'success');
+          
+          setTimeout(() => {
+            window.location.href = validUsers[email].type === 'employer' ? 'companies.html' : 'jobs.html';
+          }, 1500);
+        } else {
+          showNotification('Invalid email or password', 'error');
+          loginBtn.disabled = false;
+          spinner.style.display = 'none';
+        }
+      }, 1500);
+    });
+
+    // Social login
+    function socialLogin(provider) {
+      showNotification(`${provider} login coming soon!`);
+    }
+
+    // Forgot password
+    document.querySelector('.forgot-link').addEventListener('click', function(e) {
+      e.preventDefault();
+      document.getElementById('forgotPasswordModal').style.display = 'block';
+    });
+
+    // Forgot password form
+    document.getElementById('forgotPasswordForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const email = document.getElementById('resetEmail').value;
+      
+      if (email) {
+        showNotification('Password reset link sent to your email!', 'success');
+        closeForgotModal();
+      } else {
+        showNotification('Please enter your email address', 'error');
+      }
+    });
+
+    // Close forgot password modal
+    function closeForgotModal() {
+      document.getElementById('forgotPasswordModal').style.display = 'none';
+    }
+
+    // Notification system
+    function showNotification(message, type = 'info') {
+      const existingNotifications = document.querySelectorAll('.notification');
+      existingNotifications.forEach(n => n.remove());
+      
+      const notification = document.createElement('div');
+      notification.className = `notification ${type}`;
+      notification.style.cssText = `
+        position: fixed;
+        top: 100px;
+        right: 20px;
+        background: ${type === 'success' ? '#28a745' : type === 'error' ? '#dc3545' : '#667eea'};
+        color: white;
+        padding: 15px 25px;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        z-index: 10000;
+        animation: slideIn 0.3s ease-out;
+        max-width: 300px;
+        font-weight: 500;
+      `;
+      notification.textContent = message;
+      
+      document.body.appendChild(notification);
+      
+      setTimeout(() => {
+        notification.style.animation = 'slideOut 0.3s ease-in';
+        setTimeout(() => notification.remove(), 300);
+      }, 3000);
+    }
+
+    // Close modal when clicking outside
+    window.onclick = function(event) {
+      const modal = document.getElementById('forgotPasswordModal');
+      if (event.target === modal) {
+        closeForgotModal();
+      }
+    }
+
+    // Check if user is already logged in
+    document.addEventListener('DOMContentLoaded', function() {
+      const userData = localStorage.getItem('skillmatch_user');
+      if (userData) {
+        showNotification('You are already logged in. Redirecting...', 'info');
+        setTimeout(() => {
+          const user = JSON.parse(userData);
+          window.location.href = user.type === 'employer' ? 'companies.html' : 'jobs.html';
+        }, 2000);
+      }
+
+      // Auto-fill if remember me was checked
+      const rememberMe = localStorage.getItem('skillmatch_remember');
+      if (rememberMe) {
+        document.getElementById('rememberMe').checked = true;
+      }
+    });
+
+    // Add animation styles
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes slideIn {
+        from { transform: translateX(100%); opacity: 0; }
+        to { transform: translateX(0); opacity: 1; }
+      }
+      @keyframes slideOut {
+        from { transform: translateX(0); opacity: 1; }
+        to { transform: translateX(100%); opacity: 0; }
+      }
+      .loading-spinner {
+        animation: spin 1s linear infinite;
+      }
+      @keyframes spin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+    `;
+    document.head.appendChild(style);
+  </script>
+</body>
+</html>

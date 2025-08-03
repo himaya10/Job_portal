@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkillMatch - Jobs</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: #f8f9fa;
+      line-height: 1.6;
+    }
+
+    /* Navigation Styles */
+    header {
+      background: linear-gradient(90deg, #1e3c72 0%, #2a5298 50%, #667eea 100%);
+      padding: 0;
+      position: relative;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 12px 30px;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: bold;
+      color: white;
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+
+    #navMenu {
+      display: flex;
+      list-style: none;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #navMenu li {
+      margin: 0;
+    }
+
+    #navMenu a {
+      color: white;
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 25px;
+      font-weight: 500;
+      font-size: 15px;
+      transition: all 0.3s ease;
+      position: relative;
+      background: transparent;
+      border: 1px solid transparent;
+    }
+
+    /* Special styling for Categories and About */
+    #navMenu a.pill-button {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+    }
+
+    #navMenu a.pill-button:hover {
+      background: rgba(255, 255, 255, 0.25);
+      border-color: rgba(255, 255, 255, 0.3);
+      transform: translateY(-1px);
+    }
+
+    /* Regular navigation items */
+    #navMenu a:not(.pill-button):not(.login-btn):not(.signup-btn):hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateY(-1px);
+    }
+
+    /* Login button - green */
+    .login-btn {
+      background: #28a745 !important;
+      border: 1px solid #28a745 !important;
+      color: white !important;
+      font-weight: 600 !important;
+    }
+
+    .login-btn:hover {
+      background: #218838 !important;
+      border-color: #218838 !important;
+      transform: translateY(-1px) !important;
+      box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3) !important;
+    }
+
+    /* SignUp button - coral/red */
+    .signup-btn {
+      background: #ff6b6b !important;
+      border: 1px solid #ff6b6b !important;
+      color: white !important;
+      font-weight: 600 !important;
+    }
+
+    .signup-btn:hover {
+      background: #ff5252 !important;
+      border-color: #ff5252 !important;
+      transform: translateY(-1px) !important;
+      box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3) !important;
+    }
+
+    /* Active state */
+    #navMenu a.active {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    /* Hamburger menu for mobile */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 4px;
+    }
+
+    .hamburger span {
+      width: 25px;
+      height: 3px;
+      background: white;
+      border-radius: 2px;
+      transition: 0.3s;
+    }
+
+    /* Mobile responsive */
+    @media (max-width: 768px) {
+      nav {
+        padding: 15px 20px;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      #navMenu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: linear-gradient(90deg, #1e3c72 0%, #2a5298 50%, #667eea 100%);
+        flex-direction: column;
+        padding: 20px;
+        gap: 10px;
+        transform: translateY(-100%);
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      }
+
+      #navMenu.active {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+      }
+
+      #navMenu a {
+        width: 100%;
+        text-align: center;
+        padding: 12px 20px;
+      }
+    }
+
+    /* Page Header */
+    .page-header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      text-align: center;
+      padding: 80px 20px 60px;
+    }
+
+    .page-header h1 {
+      font-size: 48px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .page-header p {
+      font-size: 20px;
+      opacity: 0.9;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Jobs Container */
+    .jobs-container {
+      max-width: 1200px;
+      margin: -40px auto 0;
+      padding: 0 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Job Filter */
+    .job-filter {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      margin-bottom: 30px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      align-items: end;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .filter-group label {
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #333;
+      font-size: 14px;
+    }
+
+    .filter-group select {
+      padding: 12px;
+      border: 2px solid #e9ecef;
+      border-radius: 8px;
+      font-size: 14px;
+      background: white;
+      transition: all 0.3s ease;
+    }
+
+    .filter-group select:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .search-btn, .clear-btn {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 14px;
+    }
+
+    .search-btn {
+      background: #667eea;
+      color: white;
+    }
+
+    .search-btn:hover {
+      background: #5a67d8;
+      transform: translateY(-1px);
+    }
+
+    .clear-btn {
+      background: #6c757d;
+      color: white;
+    }
+
+    .clear-btn:hover {
+      background: #5a6268;
+      transform: translateY(-1px);
+    }
+
+    /* Results Info */
+    .results-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    #resultsCount {
+      font-weight: 600;
+      color: #333;
+    }
+
+    .sort-options {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sort-options label {
+      font-weight: 500;
+      color: #666;
+    }
+
+    .sort-options select {
+      padding: 8px 12px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      background: white;
+    }
+
+    /* Job Grid */
+    .job-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+      gap: 25px;
+      margin-bottom: 40px;
+    }
+
+    .job-card {
+      background: white;
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+      border: 1px solid #f0f0f0;
+    }
+
+    .job-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+    }
+
+    .job-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .company-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: bold;
+      color: white;
+      background: linear-gradient(45deg, #667eea, #764ba2);
+    }
+
+    .company-icon.odell {
+      background: linear-gradient(45deg, #003366, #0066cc);
+    }
+
+    .company-icon.banking {
+      background: linear-gradient(45deg, #28a745, #20c997);
+    }
+
+    .company-icon.dialog {
+      background: linear-gradient(45deg, #dc3545, #fd7e14);
+    }
+
+    .company-icon.kapital {
+      background: linear-gradient(45deg, #ffc107, #fd7e14);
+      color: #000;
+    }
+
+    .company-icon.tech {
+      background: linear-gradient(45deg, #6c5ce7, #a29bfe);
+    }
+
+    .company-icon.hospital {
+      background: linear-gradient(45deg, #e74c3c, #fd79a8);
+    }
+
+    .job-title-info {
+      flex: 1;
+    }
+
+    .job-title-info h3 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #333;
+      margin-bottom: 5px;
+    }
+
+    .job-title-info .company {
+      color: #666;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .job-title-info .salary {
+      color: #667eea;
+      font-weight: 600;
+      font-size: 16px;
+    }
+
+    .bookmark {
+      cursor: pointer;
+      font-size: 24px;
+      color: #ccc;
+      transition: all 0.3s ease;
+    }
+
+    .bookmark:hover {
+      color: #e74c3c;
+      transform: scale(1.1);
+    }
+
+    .job-details {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 15px;
+    }
+
+    .detail-item {
+      font-size: 13px;
+      color: #666;
+      background: #f8f9fa;
+      padding: 6px 12px;
+      border-radius: 20px;
+    }
+
+    .job-description {
+      margin-bottom: 20px;
+    }
+
+    .job-description p {
+      color: #555;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .job-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .tag {
+      background: #e3f2fd;
+      color: #1976d2;
+      padding: 4px 12px;
+      border-radius: 15px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .job-actions {
+      display: flex;
+      gap: 12px;
+    }
+
+    .apply-btn, .view-details-btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 14px;
+    }
+
+    .apply-btn {
+      background: #28a745;
+      color: white;
+      flex: 1;
+    }
+
+    .apply-btn:hover {
+      background: #218838;
+      transform: translateY(-1px);
+    }
+
+    .view-details-btn {
+      background: #f8f9fa;
+      color: #667eea;
+      border: 1px solid #e9ecef;
+    }
+
+    .view-details-btn:hover {
+      background: #e9ecef;
+      color: #5a67d8;
+    }
+
+    /* Pagination */
+    .pagination {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      padding: 40px 0;
+    }
+
+    .page-btn {
+      padding: 10px 20px;
+      background: #667eea;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .page-btn:hover {
+      background: #5a67d8;
+      transform: translateY(-1px);
+    }
+
+    .page-info {
+      font-weight: 500;
+      color: #666;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(5px);
+    }
+
+    .modal-content {
+      background-color: white;
+      margin: 5% auto;
+      padding: 30px;
+      border-radius: 15px;
+      width: 90%;
+      max-width: 600px;
+      max-height: 80vh;
+      overflow-y: auto;
+      position: relative;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    }
+
+    .close {
+      position: absolute;
+      right: 20px;
+      top: 20px;
+      font-size: 28px;
+      font-weight: bold;
+      cursor: pointer;
+      color: #999;
+      transition: color 0.3s ease;
+    }
+
+    .close:hover {
+      color: #333;
+    }
+
+    .modal-actions {
+      margin-top: 30px;
+      display: flex;
+      gap: 15px;
+    }
+
+    .secondary-btn {
+      background: #f8f9fa;
+      color: #666;
+      border: 1px solid #ddd;
+      padding: 12px 24px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .secondary-btn:hover {
+      background: #e9ecef;
+    }
+
+    /* Notification */
+    .notification {
+      position: fixed;
+      top: 100px;
+      right: 20px;
+      background: #28a745;
+      color: white;
+      padding: 15px 25px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      z-index: 10000;
+      animation: slideIn 0.3s ease-out;
+      max-width: 300px;
+      font-weight: 500;
+    }
+
+    .notification.error {
+      background: #dc3545;
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateX(100%);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes slideOut {
+      from {
+        transform: translateX(0);
+        opacity: 1;
+      }
+      to {
+        transform: translateX(100%);
+        opacity: 0;
+      }
+    }
+
+    /* Mobile responsiveness */
+    @media (max-width: 768px) {
+      .page-header h1 {
+        font-size: 36px;
+      }
+
+      .job-filter {
+        grid-template-columns: 1fr;
+        gap: 15px;
+      }
+
+      .job-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .results-info {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+      }
+
+      .job-actions {
+        flex-direction: column;
+      }
+    }
+  </style>
+
+
+
+<script>
+  const jobList = [
+    {
+      title: "Assistant Engineer",
+      company: "ODELL",
+      location: "Colombo",
+      salary: "Rs. 80,000 - 120,000",
+      logoColor: "003366",
+      initials: "ODELL"
+    },
+    {
+      title: "Legal Officer",
+      company: "Pan Asia Banking",
+      location: "Colombo",
+      salary: "Rs. 100,000 - 150,000",
+      logoColor: "28a745",
+      initials: "PAB"
+    },
+    {
+      title: "Assistant Manager",
+      company: "Dialog Finance",
+      location: "Kandy",
+      salary: "Rs. 90,000 - 130,000",
+      logoColor: "dc3545",
+      initials: "DF"
+    }
+  ];
+
+  const jobGrid = document.querySelector('.job-preview-grid');
+  jobGrid.innerHTML = ''; // Clear old jobs
+
+  jobList.forEach(job => {
+    const jobCard = document.createElement('div');
+    jobCard.classList.add('job-preview-card');
+
+    jobCard.innerHTML = `
+      <img src="https://via.placeholder.com/60x60/${job.logoColor}/ffffff?text=${encodeURIComponent(job.initials)}" alt="${job.company}">
+      <h3>${job.title}</h3>
+      <p>${job.company} - ${job.location}</p>
+      <span class="salary">${job.salary}</span>
+    `;
+
+    jobGrid.appendChild(jobCard);
+  });
+</script>
+
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="#" class="logo">SkillMatch</a>
+      <ul id="navMenu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="jobs.html" class="active">Jobs</a></li>
+        <li><a href="categories.html" class="pill-button">Categories</a></li>
+        <li><a href="companies.html">Companies</a></li>
+        <li><a href="about.html" class="pill-button">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="paymentcalender.html">payment&calendar</a></li>
+        <li><a href="login.html" class="login-btn">Login</a></li>
+        <li><a href="signup.html" class="signup-btn">SignUp</a></li>
+      </ul>
+      <div class="hamburger" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </nav>
+  </header>
+
+  <section class="page-header">
+    <h1>Find Your Dream Job</h1>
+    <p>Explore thousands of job opportunities from top companies</p>
+  </section>
+
+  <section class="jobs-container">
+    <!-- Job Search Filter -->
+    <div class="job-filter">
+      <div class="filter-group">
+        <label for="jobCategory">Category</label>
+        <select id="jobCategory">
+          <option value="">All Categories</option>
+          <option value="it">IT-Software</option>
+          <option value="finance">Finance</option>
+          <option value="marketing">Marketing</option>
+          <option value="engineering">Engineering</option>
+          <option value="legal">Legal</option>
+          <option value="healthcare">Healthcare</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="location">Location</label>
+        <select id="location">
+          <option value="">All Locations</option>
+          <option value="colombo">Colombo</option>
+          <option value="kandy">Kandy</option>
+          <option value="galle">Galle</option>
+          <option value="negombo">Negombo</option>
+          <option value="jaffna">Jaffna</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="jobType">Job Type</label>
+        <select id="jobType">
+          <option value="">All Types</option>
+          <option value="fulltime">Full-Time</option>
+          <option value="parttime">Part-Time</option>
+          <option value="contract">Contract</option>
+          <option value="internship">Internship</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="salaryRange">Salary Range</label>
+        <select id="salaryRange">
+          <option value="">Any Salary</option>
+          <option value="0-50000">Below Rs. 50,000</option>
+          <option value="50000-100000">Rs. 50,000 - 100,000</option>
+          <option value="100000-200000">Rs. 100,000 - 200,000</option>
+          <option value="200000+">Above Rs. 200,000</option>
+        </select>
+      </div>
+      <button class="search-btn" onclick="filterJobs()">Search Jobs</button>
+      <button class="clear-btn" onclick="clearFilters()">Clear All</button>
+    </div>
+
+    <div class="results-info">
+      <span id="resultsCount">Showing all jobs</span>
+      <div class="sort-options">
+        <label for="sortBy">Sort by:</label>
+        <select id="sortBy" onchange="sortJobs()">
+          <option value="date">Date Posted</option>
+          <option value="salary">Salary</option>
+          <option value="company">Company Name</option>
+          <option value="title">Job Title</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="job-grid" id="jobGrid">
+      <div class="job-card" data-category="engineering" data-location="colombo" data-type="fulltime" data-salary="80000">
+        <div class="job-header">
+          <div class="company-icon odell">⚙️</div>
+          <div class="job-title-info">
+            <h3>Assistant Engineer</h3>
+            <p class="company">ODELL</p>
+            <span class="salary">Rs. 80,000 - 120,000</span>
+          </div>
+          <div class="bookmark" onclick="toggleBookmark(this)">
+            <span>♡</span>
+          </div>
+        </div>
+        <div class="job-details">
+          <span class="detail-item">📍 Colombo</span>
+          <span class="detail-item">🕒 Full-Time</span>
+          <span class="detail-item">⏰ 3 days left</span>
+          <span class="detail-item">👥 5+ years exp</span>
+        </div>
+        <div class="job-description">
+          <p>We are looking for an experienced Assistant Engineer to join our team. The ideal candidate should have strong technical skills and experience in engineering projects...</p>
+        </div>
+        <div class="job-tags">
+          <span class="tag">Engineering</span>
+          <span class="tag">Technical</span>
+          <span class="tag">Project Management</span>
+        </div>
+        <div class="job-actions">
+          <button class="apply-btn" onclick="applyJob('Assistant Engineer', 'ODELL')">Apply Now</button>
+          <button class="view-details-btn" onclick="viewJobDetails(1)">View Details</button>
+        </div>
+      </div>
+
+      <div class="job-card" data-category="finance" data-location="colombo" data-type="fulltime" data-salary="100000">
+        <div class="job-header">
+          <div class="company-icon banking">🏦</div>
+          <div class="job-title-info">
+            <h3>Legal Officer</h3>
+            <p class="company">Pan Asia Banking Corporation PLC</p>
+            <span class="salary">Rs. 100,000 - 150,000</span>
+          </div>
+          <div class="bookmark" onclick="toggleBookmark(this)">
+            <span>♡</span>
+          </div>
+        </div>
+        <div class="job-details">
+          <span class="detail-item">📍 Colombo</span>
+          <span class="detail-item">🕒 Full-Time</span>
+          <span class="detail-item">⏰ 7 days left</span>
+          <span class="detail-item">👥 3+ years exp</span>
+        </div>
+        <div class="job-description">
+          <p>Seeking a qualified Legal Officer to provide legal support and ensure compliance with banking regulations. Must have experience in corporate law...</p>
+        </div>
+        <div class="job-tags">
+          <span class="tag">Legal</span>
+          <span class="tag">Banking</span>
+          <span class="tag">Compliance</span>
+        </div>
+        <div class="job-actions">
+          <button class="apply-btn" onclick="applyJob('Legal Officer', 'Pan Asia Banking')">Apply Now</button>
+          <button class="view-details-btn" onclick="viewJobDetails(2)">View Details</button>
+        </div>
+      </div>
+
+      <div class="job-card" data-category="finance" data-location="kandy" data-type="fulltime" data-salary="90000">
+        <div class="job-header">
+          <div class="company-icon dialog">📱</div>
+          <div class="job-title-info">
+            <h3>Assistant Manager / Senior Executive</h3>
+            <p class="company">Dialog Finance PLC</p>
+            <span class="salary">Rs. 90,000 - 130,000</span>
+          </div>
+          <div class="bookmark" onclick="toggleBookmark(this)">
+            <span>♡</span>
+          </div>
+        </div>
+        <div class="job-details">
+          <span class="detail-item">📍 Kandy</span>
+          <span class="detail-item">🕒 Full-Time</span>
+          <span class="detail-item">⏰ 6 days left</span>
+          <span class="detail-item">👥 4+ years exp</span>
+        </div>
+        <div class="job-description">
+          <p>Looking for a dynamic Assistant Manager to oversee financial operations and lead a team of executives. Strong leadership skills required...</p>
+        </div>
+        <div class="job-tags">
+          <span class="tag">Management</span>
+          <span class="tag">Finance</span>
+          <span class="tag">Leadership</span>
+        </div>
+        <div class="job-actions">
+          <button class="apply-btn" onclick="applyJob('Assistant Manager', 'Dialog Finance')">Apply Now</button>
+          <button class="view-details-btn" onclick="viewJobDetails(3)">View Details</button>
+        </div>
+      </div>
+
+      <div class="job-card" data-category="marketing" data-location="colombo" data-type="fulltime" data-salary="60000">
+        <div class="job-header">
+          <div class="company-icon kapital">💼</div>
+          <div class="job-title-info">
+            <h3>Tele Sales Executive</h3>
+            <p class="company">Kapital Group</p>
+            <span class="salary">Rs. 60,000 - 85,000</span>
+          </div>
+          <div class="bookmark" onclick="toggleBookmark(this)">
+            <span>♡</span>
+          </div>
+        </div>
+        <div class="job-details">
+          <span class="detail-item">📍 Colombo</span>
+          <span class="detail-item">🕒 Full-Time</span>
+          <span class="detail-item">⏰ 6 days left</span>
+          <span class="detail-item">👥 1+ years exp</span>
+        </div>
+        <div class="job-description">
+          <p>Excellent opportunity for a motivated Tele Sales Executive to join our growing sales team. Good communication skills and sales experience preferred...</p>
+        </div>
+        <div class="job-tags">
+          <span class="tag">Sales</span>
+          <span class="tag">Communication</span>
+          <span class="tag">Customer Service</span>
+        </div>
+        <div class="job-actions">
+          <button class="apply-btn" onclick="applyJob('Tele Sales Executive', 'Kapital Group')">Apply Now</button>
+          <button class="view-details-btn" onclick="viewJobDetails(4)">View Details</button>
+        </div>
+      </div>
+
+      <div class="job-card" data-category="it" data-location="colombo" data-type="fulltime" data-salary="120000">
+        <div class="job-header">
+          <div class="company-icon tech">💻</div>
+          <div class="job-title-info">
+            <h3>Software Engineer</h3>
+            <p class="company">Tech Solutions Lanka</p>
+            <span class="salary">Rs. 120,000 - 180,000</span>
+          </div>
+          <div class="bookmark" onclick="toggleBookmark(this)">
+            <span>♡</span>
+          </div>
+        </div>
+        <div class="job-details">
+          <span class="detail-item">📍 Colombo</span>
+          <span class="detail-item">🕒 Full-Time</span>
+          <span class="detail-item">⏰ 10 days left</span>
+          <span class="detail-item">👥 2+ years exp</span>
+        </div>
+        <div class="job-description">
+          <p>Join our innovative tech team as a Software Engineer. Work on cutting-edge projects using modern technologies like React, Node.js, and cloud platforms...</p>
+        </div>
+        <div class="job-tags">
+          <span class="tag">JavaScript</span>
+          <span class="tag">React</span>
+          <span class="tag">Node.js</span>
+        </div>
+        <div class="job-actions">
+          <button class="apply-btn" onclick="applyJob('Software Engineer', 'Tech Solutions Lanka')">Apply Now</button>
+          <button class="view-details-btn" onclick="viewJobDetails(5)">View Details</button>
+        </div>
+      </div>
+
+      <div class="job-card" data-category="healthcare" data-location="galle" data-type="parttime" data-salary="45000">
+        <div class="job-header">
+          <div class="company-icon hospital">🏥</div>
+          <div class="job-title-info">
+            <h3>Nurse - Part Time</h3>
+            <p class="company">Galle General Hospital</p>
+            <span class="salary">Rs. 45,000 - 60,000</span>
+          </div>
+          <div class="bookmark" onclick="toggleBookmark(this)">
+            <span>♡</span>
+          </div>
+        </div>
+        <div class="job-details">
+          <span class="detail-item">📍 Galle</span>
+          <span class="detail-item">🕒 Part-Time</span>
+          <span class="detail-item">⏰ 5 days left</span>
+          <span class="detail-item">👥 Fresh Graduate</span>
+        </div>
+        <div class="job-description">
+          <p>Part-time nursing position available for qualified candidates. Flexible schedule with opportunities for full-time conversion. Great for new graduates...</p>
+        </div>
+        <div class="job-tags">
+          <span class="tag">Healthcare</span>
+          <span class="tag">Nursing</span>
+          <span class="tag">Part-time</span>
+        </div>
+        <div class="job-actions">
+          <button class="apply-btn" onclick="applyJob('Nurse', 'Galle General Hospital')">Apply Now</button>
+          <button class="view-details-btn" onclick="viewJobDetails(6)">View Details</button>
+        </div>
+      </div>
